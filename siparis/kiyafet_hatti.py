@@ -206,7 +206,9 @@ if bas_v:
     bas_on = min(v.y for v in bas_v)
 else:
     bas_ust, bas_alt, bas_r, bas_on = hp.z + 0.22, hp.z, 0.1, hp.y - 0.1
-bas_z = bas_ust - bas_r * 1.05      # başın merkezi (ölçüme boyun da girdiği için üstten hesaplanır)
+bas_z = (bas_ust + hp.z) / 2         # başın merkezi: baş kemiğinin dibi (kafatası tabanı) ile tepe arası
+bas_h = (bas_ust - hp.z) / 2         # başın dikey yarıçapı
+print(f"  baş merkezi={bas_z:.2f} dikey yarıçap={bas_h:.2f} kemik dibi={hp.z:.2f}", flush=True)
 pbh = rig.pose.bones[B["hand_r"]]
 el_bas = rig.matrix_world @ pbh.head
 EL = (hr - el_bas).normalized()      # dinlenme pozunda elin baktığı yön; eldeki eşya bu yönde uzanır
@@ -235,14 +237,17 @@ goz_beyaz = toon_mat("k_goz_beyaz", (0.97, 0.97, 0.95), isik=0.3)
 goz_bebek = toon_mat("k_goz_bebek", (0.08, 0.06, 0.05))
 for yan in (-1, 1):
     gx = hp.x + yan * bas_r * 0.36
-    gz = bas_z + bas_r * 0.1
+    gz = bas_z + bas_h * 0.12
     tak(A.sphere("goz", bas_r * 0.2, goz_beyaz, (1.0, 0.5, 1.15), 10, 6), "head", (gx, bas_on + 0.012, gz))
     tak(A.sphere("bebek", bas_r * 0.11, goz_bebek, (1.0, 0.5, 1.1), 8, 5), "head", (gx, bas_on - 0.0, gz - bas_r * 0.02))
 
 # saç (başın üstü ve arkası, yüz açık) ve sakal (çenede)
-tak(A.sphere("sac", bas_r * 1.06, m_sac, (1.04, 1.0, 0.98), 14, 9), "head", (hp.x, hp.y + bas_r * 0.24, bas_z + bas_r * 0.2))
+tak(A.sphere("sac", bas_r * 1.07, m_sac, (1.04, 1.0, bas_h / bas_r * 0.98), 14, 9), "head",
+    (hp.x, hp.y + bas_r * 0.22, bas_z + bas_h * 0.18))
+tak(A.sphere("ense", bas_r * 0.95, m_sac, (1.0, 0.75, 0.9), 12, 8), "head",
+    (hp.x, hp.y + bas_r * 0.45, bas_z - bas_h * 0.3))
 if K.get("sakal"):
-    tak(A.sphere("sakal", bas_r * 0.62, m_sac, (1.25, 0.6, 0.85), 10, 6), "head", (hp.x, bas_on + 0.03, bas_z - bas_r * 0.62))
+    tak(A.sphere("sakal", bas_r * 0.6, m_sac, (1.25, 0.6, 0.85), 10, 6), "head", (hp.x, bas_on + 0.03, bas_z - bas_h * 0.62))
 
 tur = K.get("sapka_tur", "yok")
 if tur == "uckose":
