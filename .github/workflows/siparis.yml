@@ -108,9 +108,14 @@ jobs:
           python3 uc_boyut/gorselden_3d.py $D/gorsel.png $D/model.glb 256 2>&1 | grep -v Warning || true
           ls -la $D
       - name: Blender kur
-        if: ${{ steps.g.outputs.hat == 'komando' }}
+        if: ${{ steps.g.outputs.hat == 'komando' || steps.g.outputs.hat == 'kiyafet' }}
         run: |
-          curl -sL https://download.blender.org/release/Blender4.2/blender-4.2.3-linux-x64.tar.xz | tar -xJ -C /opt
+          for i in 1 2 3 4; do
+            curl -fsSL --retry 3 -o /tmp/blender.tar.xz https://download.blender.org/release/Blender4.2/blender-4.2.3-linux-x64.tar.xz \
+              && tar -xJf /tmp/blender.tar.xz -C /opt && break
+            echo "Blender indirme denemesi $i başarısız, tekrar"; sleep 15
+          done
+          rm -f /tmp/blender.tar.xz; test -x /opt/blender-4.2.3-linux-x64/blender
           sudo apt-get install -y -qq libxi6 libxkbcommon0 libsm6 libxrender1 libgl1 >/dev/null
       - name: Komando hattı (UAL iskeleti, 8 yön sprite sayfası)
         if: ${{ steps.g.outputs.hat == 'komando' }}
@@ -121,6 +126,15 @@ jobs:
           Q=""; [ "${{ inputs.hizli }}" = "true" ] && Q="--quick"
           /opt/blender-4.2.3-linux-x64/blender -b --python siparis/komando_hatti.py -- $D/model.ply $D "${{ matrix.ad }}" "${{ steps.g.outputs.ekipman }}" $Q 2>&1 \
             | grep -E "manken|kollar|UYARI|ağırlık|kesilen|tamam|YAZILDI|Error|rror:|Traceback|line [0-9]" | tail -40
+          ls $D/*_sprite_sheet.png
+          python3 siparis/onizleme.py $D/${{ matrix.ad }}_sprite_sheet.png $D/onizleme.png
+      - name: Kıyafet hattı (ortak gövde + kıyafet, motorsuz)
+        if: ${{ steps.g.outputs.hat == 'kiyafet' }}
+        run: |
+          D=/tmp/cikti/${{ matrix.ad }}
+          Q=""; [ "${{ inputs.hizli }}" = "true" ] && Q="--quick"
+          /opt/blender-4.2.3-linux-x64/blender -b --python siparis/kiyafet_hatti.py -- $D "${{ matrix.ad }}" $D/kiyafet.json $Q 2>&1 \
+            | grep -E "şapka|tamam|YAZILDI|Error|rror:|Traceback|line [0-9]" | tail -40
           ls $D/*_sprite_sheet.png
           python3 siparis/onizleme.py $D/${{ matrix.ad }}_sprite_sheet.png $D/onizleme.png
       - uses: actions/upload-artifact@v4
