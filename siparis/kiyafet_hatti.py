@@ -9,7 +9,7 @@ kiyafet.json (Sea of Puzzle karakter.gd PALETLER ile aynı anahtarlar; renkler s
   {"ten", "sac", "gomlek", "yelek", "pantolon", "sapka", "sapka_tur": uckose|bandana|kaptan|fes|migfer|yok,
    "sakal": bool, "alet": kilic|tahta_kilic|kupa|cekic|durbun|kure|kese|mizrak|yok, "etek": bool, "cocuk": bool,
    "bot": renk (isteğe bağlı)}
-Kamera: Komando'nunkinden alçak (35°) ve yakın; çizgi film için Freestyle dış hat.
+Görünüm: Komando askerleriyle aynı gerçekçi 3D ışık ve gölge; kamera 45°, Komando'dan biraz yakın.
 """
 import json
 import math
@@ -34,11 +34,11 @@ os.chdir(ORTAK)
 import asker as A  # noqa: E402
 import asker2 as U  # noqa: E402
 
-# kamera: oyunun kasabası önden-yukarıdan bakıyor → alçak açı, karakter kareyi doldursun
-A.ELEVATION = float(K.get("_aci", 35.0))
-A.ORTHO = float(K.get("_ortho", 2.6))
-A.SAMPLES = 16 if not QUICK else 6
-
+# görünüm: Komando askerleriyle aynı gerçekçi ışık/gölge/malzeme (asker.setup_scene). Kamera açısı Komando'nunkine
+# yakın; karakter oyunda okunsun diye biraz daha yakın çekilir (kiyafet.json'da "_aci"/"_ortho" ile değişir).
+A.ELEVATION = float(K.get("_aci", 45.0))
+A.ORTHO = float(K.get("_ortho", 3.0))
+A.SAMPLES = 24 if not QUICK else 8
 
 def renk(v, varsayilan=(0.5, 0.5, 0.5)):
     if v is None:
@@ -53,23 +53,6 @@ bpy.ops.wm.read_factory_settings(use_empty=True)
 A._materials.clear()
 A.setup_scene()
 sc = bpy.context.scene
-
-# çizgi film görünümü: daha parlak ışık + ince koyu dış hat
-sc.world.node_tree.nodes["Background"].inputs[1].default_value = 1.25
-for ob in sc.objects:
-    if ob.type == "LIGHT":
-        ob.data.energy = 4.0
-sc.render.use_freestyle = True
-sc.render.line_thickness_mode = "ABSOLUTE"
-sc.render.line_thickness = 1.1
-vl = sc.view_layers[0]
-vl.use_freestyle = True
-ls = vl.freestyle_settings.linesets[0] if vl.freestyle_settings.linesets else vl.freestyle_settings.linesets.new("hat")
-ls.linestyle.color = (0.08, 0.05, 0.04)
-ls.select_by_visibility = True
-ls.select_silhouette = True
-ls.select_border = True
-ls.select_crease = False
 
 # ---------------------------------------------------------------- gövde
 rig, body = U.load_ual()
