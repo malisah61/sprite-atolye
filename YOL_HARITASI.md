@@ -120,7 +120,13 @@ Her gece bir madde (ya da büyük bir maddenin bir parçası) yapılır. ✅ bit
 ## Sipariş entegrasyonu (29 Kasım, kullanıcıyla)
 - ✅ `siparis.yml` satır içi `icerik` + `etiket` girdileri; `siparis/atolye.py` (ver / ver-repo / durum / bekle / al / son, izgara.png);
   `SIPARIS.md` rehberi. Deneme: `siparis/sprite-atolye/20261129-134636-test1` (kıyafet korsan + sandık ikonu, 8 dk).
-- ⏭️ Kıyafet hattı **Puzzle Pirates tarzı** (kullanıcı ekran görüntüleri gönderdi): baş ~1/3 boy, kısa kalın bacak/kol, tombul gövde,
+- ✅ **Chibi hattı** (29 Kasım akşam, kullanıcıyla): `siparis/chibi_hatti.py` — KayKit Adventurers + Skeletons (CC0, GitHub'dan
+  Actions'ta indirilir, önbellek `kaykit-v1`). 9 tip, parça karıştırma (aynı iskelet), palet hücresi boyama (gölge korunur), ek şapka
+  (üç köşe/kaptan/bandana/fes; yarım küre, yüz açık), sakal, göz bandı, 20 KayKit eşyası, 76 animasyondan 21 adlı + doğrudan ad,
+  2x render → 1x, piksel dış hat + yer gölgesi, kıyafet hattıyla aynı sayfa düzeni. Kamera 35°, ölçek 3.0. Hızlı sipariş ~6 dk.
+  Denemeler: `siparis/sprite-atolye/*-chibi5`, `*-chibi6`. Sonra: üç köşe şapkanın kenarlarını kaldırmak, papağan, tabanca, kanca
+  el, çizgili gömlek deseni, Kenney/Quaternius korsan eşyaları (CC0).
+- ⏭️ Kıyafet hattı **Puzzle Pirates tarzı** (artık chibi hattı karşılıyor; kıyafet hattı gerçekçi oran için kalır) (kullanıcı ekran görüntüleri gönderdi): baş ~1/3 boy, kısa kalın bacak/kol, tombul gövde,
   büyük şapkalar, parlak renkler, kalın koyu dış hat, ~45° izometrik. Bugün başka bir oturum (Sea of Puzzle) `kiyafet_hatti.py` üzerinde
   çalışıyordu (baş büyütme denendi, kapatıldı) — o iş bitince devralınacak. Yöntem önerisi: ağda baş/bacak orantısını değiştirirken
   kemik başlarını da aynı oranla taşı, kalça yükseklik anahtarlarını bacak oranıyla ölçekle (ayak kaymasın).
