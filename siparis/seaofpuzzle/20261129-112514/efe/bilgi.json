@@ -1,0 +1,18 @@
+{
+ "ad": "efe",
+ "tarif": "small boy wannabe pirate, messy brown hair, blue shirt, holding a wooden toy sword, cute cartoon style, bright saturated colors, thick clean outlines, Puzzle-Pirates-like whimsical look but original design",
+ "secilen": 1,
+ "puan": [
+  0.892,
+  0.836
+ ],
+ "gpu_sn": 70.65,
+ "toplam_sn": 341,
+ "dersler": [
+  "silah",
+  "insan kulağı"
+ ],
+ "hat": "komando",
+ "ekipman": [],
+ "cikti": "varliklar/uretilen/karakterler/efe_sprite_sheet.png"
+}

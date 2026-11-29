@@ -1,0 +1,17 @@
+{
+ "ad": "selim",
+ "tarif": "friendly merchant man, short black beard, red fez hat, yellow shirt, brown vest, coin pouch on belt, cute cartoon style, bright saturated colors, thick clean outlines, Puzzle-Pirates-like whimsical look but original design",
+ "secilen": 1,
+ "puan": [
+  0.648,
+  0.595
+ ],
+ "gpu_sn": 66.57,
+ "toplam_sn": 354,
+ "dersler": [
+  "insan kulağı"
+ ],
+ "hat": "komando",
+ "ekipman": [],
+ "cikti": "varliklar/uretilen/karakterler/selim_sprite_sheet.png"
+}

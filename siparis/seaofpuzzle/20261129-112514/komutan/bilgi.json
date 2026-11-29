@@ -1,0 +1,17 @@
+{
+ "ad": "komutan",
+ "tarif": "fortress commander soldier, steel helmet with red plume, red tabard over grey armor, holding a spear, cute cartoon style, bright saturated colors, thick clean outlines, Puzzle-Pirates-like whimsical look but original design",
+ "secilen": 1,
+ "puan": [
+  0.717,
+  0.698
+ ],
+ "gpu_sn": 66.29,
+ "toplam_sn": 394,
+ "dersler": [
+  "insan kulağı"
+ ],
+ "hat": "komando",
+ "ekipman": [],
+ "cikti": "varliklar/uretilen/karakterler/komutan_sprite_sheet.png"
+}

@@ -1,0 +1,17 @@
+{
+ "ad": "falci",
+ "tarif": "old fortune teller woman, purple robes, golden headscarf, holding a small glowing crystal ball, cute cartoon style, bright saturated colors, thick clean outlines, Puzzle-Pirates-like whimsical look but original design",
+ "secilen": 1,
+ "puan": [
+  1.0,
+  0.916
+ ],
+ "gpu_sn": 66.55,
+ "toplam_sn": 294,
+ "dersler": [
+  "insan kulağı"
+ ],
+ "hat": "komando",
+ "ekipman": [],
+ "cikti": "varliklar/uretilen/karakterler/falci_sprite_sheet.png"
+}
