@@ -1,0 +1,27 @@
+{
+ "ad": "npc_hizir",
+ "hat": "chibi",
+ "chibi": {
+  "tip": "barbarian",
+  "renk": {
+   "ust": "#e5d8bf",
+   "ust2": "#994c19",
+   "alt": "#3f4c72",
+   "bot": "#2a1a12",
+   "sac": "#332619",
+   "ten": "#bf8c66"
+  },
+  "sapka_ek": "uckose",
+  "sapka_renk": "#262626",
+  "sag_el": "yok",
+  "sol_el": "yok",
+  "goz_bandi": false,
+  "animasyonlar": [
+   "idle",
+   "walk",
+   "interact"
+  ],
+  "sakal": "#332619"
+ },
+ "cikti": "varliklar/uretilen/karakterler/hizir_sprite_sheet.png"
+}

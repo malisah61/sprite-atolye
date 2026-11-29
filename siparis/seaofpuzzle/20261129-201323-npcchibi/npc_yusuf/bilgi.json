@@ -1,0 +1,27 @@
+{
+ "ad": "npc_yusuf",
+ "hat": "chibi",
+ "chibi": {
+  "tip": "rogue",
+  "renk": {
+   "ust": "#eae5d1",
+   "ust2": "#1e4c7f",
+   "alt": "#d8d1b7",
+   "bot": "#2a1a12",
+   "sac": "#d8d8d1",
+   "ten": "#dba87f"
+  },
+  "sapka_ek": "kaptan",
+  "sapka_renk": "#1e4c7f",
+  "sag_el": "degnek",
+  "sol_el": "yok",
+  "goz_bandi": false,
+  "animasyonlar": [
+   "idle",
+   "walk",
+   "interact"
+  ],
+  "sakal": "#d8d8d1"
+ },
+ "cikti": "varliklar/uretilen/karakterler/yusuf_sprite_sheet.png"
+}

@@ -1,0 +1,21 @@
+{
+ "tip": "rogue",
+ "renk": {
+  "ust": "#f2f2f2",
+  "ust2": "#19191e",
+  "alt": "#1e1e26",
+  "bot": "#2a1a12",
+  "sac": "#19140f",
+  "ten": "#eabc93"
+ },
+ "sapka_ek": "uckose",
+ "sapka_renk": "#1e1e26",
+ "sag_el": "yok",
+ "sol_el": "yok",
+ "goz_bandi": false,
+ "animasyonlar": [
+  "idle",
+  "walk",
+  "interact"
+ ]
+}

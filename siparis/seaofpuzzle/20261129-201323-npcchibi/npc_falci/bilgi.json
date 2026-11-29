@@ -1,0 +1,26 @@
+{
+ "ad": "npc_falci",
+ "hat": "chibi",
+ "chibi": {
+  "tip": "mage",
+  "renk": {
+   "ust": "#7f3f99",
+   "ust2": "#d8b233",
+   "alt": "#72337f",
+   "bot": "#2a1a12",
+   "sac": "#261919",
+   "ten": "#cc9972"
+  },
+  "sapka_ek": "bandana",
+  "sapka_renk": "#d8b233",
+  "sag_el": "asa",
+  "sol_el": "yok",
+  "goz_bandi": false,
+  "animasyonlar": [
+   "idle",
+   "walk",
+   "interact"
+  ]
+ },
+ "cikti": "varliklar/uretilen/karakterler/falci_sprite_sheet.png"
+}

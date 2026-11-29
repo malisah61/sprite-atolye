@@ -1,0 +1,27 @@
+{
+ "ad": "npc_kaptan",
+ "hat": "chibi",
+ "chibi": {
+  "tip": "rogue",
+  "renk": {
+   "ust": "#f2f2f2",
+   "ust2": "#263372",
+   "alt": "#262633",
+   "bot": "#2a1a12",
+   "sac": "#e5e5e0",
+   "ten": "#e5b28c"
+  },
+  "sapka_ek": "kaptan",
+  "sapka_renk": "#263372",
+  "sag_el": "degnek",
+  "sol_el": "yok",
+  "goz_bandi": false,
+  "animasyonlar": [
+   "idle",
+   "walk",
+   "interact"
+  ],
+  "sakal": "#e5e5e0"
+ },
+ "cikti": "varliklar/uretilen/karakterler/kaptan_sprite_sheet.png"
+}
