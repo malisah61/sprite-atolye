@@ -389,7 +389,7 @@ if sapka_ek != "yok":
         if sapka_ek == "kaptan":
             ucgen_kenar(BW * 0.69 * buyuk, BH * 0.035, z0 - BH * 0.02, m2, "sapka_serit")
     elif sapka_ek == "bandana":
-        b = yarim_kure("bandana", BW * 0.55, (BX, BY, KAS), (1.0, BD / BW * 1.04, (BUST + BH * 0.04 - KAS) / (BW * 0.55)))
+        b = yarim_kure("bandana", BW * 0.515, (BX, BY, KAS), (1.0, BD / BW * 1.0, (BUST + BH * 0.01 - KAS) / (BW * 0.515)))
         ekle(b, m1)
         for i, (dx, dz, s_) in enumerate(((0.0, 0.0, 0.13), (0.08, -0.12, 0.09), (-0.07, -0.16, 0.08))):
             bpy.ops.mesh.primitive_uv_sphere_add(radius=BW * s_, location=(BX + BW * dx, BY + BD * 0.53, KAS + BH * (0.06 + dz)),
@@ -402,11 +402,11 @@ if sapka_ek != "yok":
             for i in range(12):
                 a = i / 12 * 2 * math.pi
                 bpy.ops.mesh.primitive_uv_sphere_add(radius=BW * 0.055, segments=8, ring_count=6,
-                                                     location=(BX + math.cos(a) * BW * 0.50, BY + math.sin(a) * BD * 0.52,
-                                                               KAS + BH * (0.12 + 0.12 * (i % 2))))
+                                                     location=(BX + math.cos(a) * BW * 0.47, BY + math.sin(a) * BD * 0.48,
+                                                               KAS + BH * (0.10 + 0.10 * (i % 2))))
                 d = bpy.context.object
                 d.name = f"puan{i}"
-                d.scale = (1, 1, 0.6)
+                d.scale = (0.8, 0.8, 0.45)
                 ekle(d, m2)
     elif sapka_ek == "fes":
         bpy.ops.mesh.primitive_cone_add(vertices=20, radius1=BW * 0.30, radius2=BW * 0.25, depth=BH * 0.40,
@@ -432,7 +432,7 @@ if K.get("goz_bandi"):
                                      rotation=(0, math.radians(-12), 0))
     t = bpy.context.object
     t.name = "bant"
-    t.scale = (BW * 0.505, BD * 0.505, 1.0)
+    t.scale = (BW * 0.475, BD * 0.475, 1.0)
     ekle(t, mb)
     bpy.ops.mesh.primitive_uv_sphere_add(radius=BW * 0.11, location=(BX + BW * 0.19, BON + 0.01, BALT + BH * 0.45),
                                          segments=12, ring_count=8)
