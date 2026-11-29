@@ -39,7 +39,7 @@ import asker2 as U  # noqa: E402
 A.ELEVATION = float(K.get("_aci", 30.0))
 A.ORTHO = float(K.get("_ortho", 2.7))
 A.SAMPLES = 16 if not QUICK else 8
-BAS_OLCEK = float(K.get("_bas", 1.3))
+BAS_OLCEK = float(K.get("_bas", 1.0))   # 1.0: normal oran (büyütme bu iskelette güvenilir değil)
 ORTAM = 0.5   # gölgede kalan yüzün rengi = taban rengin %50'si (siyaha düşmesin)
 
 
@@ -206,7 +206,16 @@ if bas_v:
     bas_on = min(v.y for v in bas_v)
 else:
     bas_ust, bas_alt, bas_r, bas_on = hp.z + 0.22, hp.z, 0.1, hp.y - 0.1
-bas_z = (bas_ust + bas_alt) / 2
+bas_z = bas_ust - bas_r * 1.05      # başın merkezi (ölçüme boyun da girdiği için üstten hesaplanır)
+pbh = rig.pose.bones[B["hand_r"]]
+el_bas = rig.matrix_world @ pbh.head
+EL = (hr - el_bas).normalized()      # dinlenme pozunda elin baktığı yön; eldeki eşya bu yönde uzanır
+EL_ROT = EL.to_track_quat("Z", "Y").to_euler()
+
+
+def elde(ob, uzaklik):
+    """Eşyayı elin ucundan EL yönünde 'uzaklik' metre ileriye, eksenini EL'e hizalayarak bağla."""
+    tak(ob, "hand_r", tuple(hr + EL * uzaklik), tuple(EL_ROT))
 print(f"  baş: üst={bas_ust:.2f} alt={bas_alt:.2f} yarıçap={bas_r:.2f}", flush=True)
 top_z = bas_ust
 
@@ -226,14 +235,14 @@ goz_beyaz = toon_mat("k_goz_beyaz", (0.97, 0.97, 0.95), isik=0.3)
 goz_bebek = toon_mat("k_goz_bebek", (0.08, 0.06, 0.05))
 for yan in (-1, 1):
     gx = hp.x + yan * bas_r * 0.36
-    gz = bas_z + bas_r * 0.12
+    gz = bas_z + bas_r * 0.1
     tak(A.sphere("goz", bas_r * 0.2, goz_beyaz, (1.0, 0.5, 1.15), 10, 6), "head", (gx, bas_on + 0.012, gz))
     tak(A.sphere("bebek", bas_r * 0.11, goz_bebek, (1.0, 0.5, 1.1), 8, 5), "head", (gx, bas_on - 0.0, gz - bas_r * 0.02))
 
 # saç (başın üstü ve arkası, yüz açık) ve sakal (çenede)
-tak(A.sphere("sac", bas_r * 1.08, m_sac, (1.0, 1.0, 0.7), 12, 8), "head", (hp.x, hp.y + bas_r * 0.3, bas_ust - bas_r * 0.45))
+tak(A.sphere("sac", bas_r * 1.06, m_sac, (1.04, 1.0, 0.98), 14, 9), "head", (hp.x, hp.y + bas_r * 0.24, bas_z + bas_r * 0.2))
 if K.get("sakal"):
-    tak(A.sphere("sakal", bas_r * 0.7, m_sac, (1.2, 0.6, 0.8), 10, 6), "head", (hp.x, bas_on + 0.025, bas_alt + bas_r * 0.45))
+    tak(A.sphere("sakal", bas_r * 0.62, m_sac, (1.25, 0.6, 0.85), 10, 6), "head", (hp.x, bas_on + 0.03, bas_z - bas_r * 0.62))
 
 tur = K.get("sapka_tur", "yok")
 if tur == "uckose":
@@ -269,27 +278,31 @@ alet = K.get("alet", "yok")
 if alet in ("kilic", "tahta_kilic"):
     ag = celik if alet == "kilic" else tahta
     boy = 0.55 if alet == "kilic" else 0.4
-    tak(A.box("kilic_ag", (0.02, 0.07, boy), ag), "hand_r", (hr.x, hr.y, hr.z - 0.04 - boy / 2), (0, math.radians(8), 0))
-    tak(A.box("kilic_siper", (0.10, 0.10, 0.03), altin if alet == "kilic" else tahta), "hand_r", (hr.x, hr.y, hr.z - 0.04))
+    elde(A.box("kilic_ag", (0.02, 0.06, boy), ag), 0.05 + boy / 2)
+    elde(A.box("kilic_siper", (0.11, 0.05, 0.025), altin if alet == "kilic" else tahta), 0.04)
 elif alet == "kupa":
-    tak(A.cyl("kupa", 0.05, 0.05, 0.11, tahta, 10), "hand_r", (hr.x, hr.y - 0.03, hr.z - 0.06))
+    tak(A.cyl("kupa", 0.05, 0.05, 0.11, tahta, 10), "hand_r", tuple(hr + EL * 0.03))
     tak(A.cyl("kopuk", 0.052, 0.045, 0.025, A.mat("k_kopuk", (0.97, 0.95, 0.85), 0.9), 10), "hand_r",
-        (hr.x, hr.y - 0.03, hr.z + 0.005))
+        tuple(hr + EL * 0.03 + Vector((0, 0, 0.065))))
 elif alet == "cekic":
-    tak(A.box("cekic_sap", (0.03, 0.03, 0.30), tahta), "hand_r", (hr.x, hr.y, hr.z - 0.15))
-    tak(A.box("cekic_bas", (0.12, 0.05, 0.05), A.mat("k_demir", (0.3, 0.3, 0.32), 0.3)), "hand_r", (hr.x, hr.y, hr.z - 0.30))
+    elde(A.box("cekic_sap", (0.03, 0.03, 0.30), tahta), 0.15)
+    elde(A.box("cekic_bas", (0.13, 0.05, 0.05), A.mat("k_demir", (0.3, 0.3, 0.32), 0.3)), 0.30)
 elif alet == "durbun":
-    tak(A.cyl("durbun", 0.03, 0.04, 0.3, altin, 10), "hand_r", (hr.x, hr.y - 0.1, hr.z - 0.04), (math.radians(90), 0, 0))
+    elde(A.cyl("durbun", 0.03, 0.04, 0.28, altin, 10), 0.06)
 elif alet == "kure":
     tak(A.sphere("kure", 0.07, toon_mat("k_kure", (0.55, 0.85, 1.0), isik=0.9), (1, 1, 1), 12, 8), "hand_r",
-        (hr.x, hr.y - 0.04, hr.z - 0.02))
+        tuple(hr + EL * 0.06))
 elif alet == "kese":
     tak(A.sphere("kese", 0.06, A.mat("k_kese", (0.55, 0.38, 0.18), 0.8), (1, 1, 1.2), 10, 6), "hips",
         (hb.x + 0.18, hb.y - 0.02, hb.z - 0.02))
     tak(A.sphere("kese_altin", 0.025, altin, (1, 1, 1), 8, 5), "hips", (hb.x + 0.18, hb.y - 0.02, hb.z + 0.05))
 elif alet == "mizrak":
-    tak(A.cyl("mizrak_sap", 0.018, 0.018, 1.5, tahta, 6), "hand_r", (hr.x, hr.y, hr.z + 0.2))
-    tak(A.cyl("mizrak_uc", 0.04, 0.0, 0.16, celik, 6), "hand_r", (hr.x, hr.y, hr.z + 1.03))
+    # sırta çapraz asılı (Komando'daki tüfek gibi): her harekette düzgün durur
+    tak(A.cyl("mizrak_sap", 0.018, 0.018, 1.6, tahta, 6), "spine", (sp.x + 0.05, sp.y + 0.15, sp.z + 0.1),
+        (0, math.radians(24), 0))
+    tak(A.cyl("mizrak_uc", 0.04, 0.0, 0.16, celik, 6), "spine",
+        (sp.x + 0.05 + math.sin(math.radians(24)) * 0.88, sp.y + 0.15, sp.z + 0.1 + math.cos(math.radians(24)) * 0.88),
+        (0, math.radians(24), 0))
 print(f"  {AD}: şapka={tur} alet={alet} etek={bool(K.get('etek'))} çocuk={bool(K.get('cocuk'))}", flush=True)
 
 # ---------------------------------------------------------------- render (komando_hatti ile aynı sayfa düzeni)
