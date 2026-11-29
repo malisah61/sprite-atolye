@@ -1,0 +1,33 @@
+{
+ "ad": "m3_kaptan",
+ "hat": "chibi",
+ "chibi": {
+  "tip": "rogue",
+  "renk": {
+   "ust": "#1f3a8a",
+   "alt": "#f2f2f2",
+   "bot": "#2a1a12",
+   "sac": "#3a2414",
+   "ten": "#f0c09a"
+  },
+  "sapka_ek": "kaptan",
+  "sag_el": "kilic",
+  "sol_el": "yok",
+  "goz_bandi": false,
+  "animasyonlar": [
+   "idle",
+   "attack",
+   "hit",
+   "death",
+   "cheer"
+  ],
+  "sapka_renk": "#1c2a6b",
+  "sapka_ikinci": "#e8c04a",
+  "sakal": "#3a2414",
+  "parcalar": {
+   "pelerin": "yok",
+   "bas": "barbarian"
+  }
+ },
+ "cikti": "varliklar/uretilen/karakterler/m3_kaptan_sprite_sheet.png"
+}

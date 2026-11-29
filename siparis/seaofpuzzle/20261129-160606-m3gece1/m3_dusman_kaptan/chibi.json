@@ -1,0 +1,24 @@
+{
+ "tip": "barbarian",
+ "renk": {
+  "ust": "#2a2a2a",
+  "alt": "#5a1a1a",
+  "bot": "#1a1a1a",
+  "sac": "#101010",
+  "ten": "#c8946a"
+ },
+ "sapka_ek": "uckose",
+ "sag_el": "balta",
+ "sol_el": "yok",
+ "goz_bandi": true,
+ "animasyonlar": [
+  "idle",
+  "attack",
+  "hit",
+  "death",
+  "cheer"
+ ],
+ "sapka_renk": "#101010",
+ "sapka_ikinci": "#c03030",
+ "sakal": "#101010"
+}

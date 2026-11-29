@@ -1,0 +1,25 @@
+{
+ "tip": "mage",
+ "renk": {
+  "ust": "#f2f2ea",
+  "ust2": "#2e8a4a",
+  "alt": "#2e5a3a",
+  "bot": "#2a1a12",
+  "sac": "#6a4a2a",
+  "ten": "#f0c8a8"
+ },
+ "sapka_ek": "yok",
+ "sag_el": "kupa",
+ "sol_el": "kitap",
+ "goz_bandi": false,
+ "animasyonlar": [
+  "idle",
+  "attack",
+  "hit",
+  "death",
+  "cheer"
+ ],
+ "parcalar": {
+  "sapka": "yok"
+ }
+}

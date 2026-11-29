@@ -1,0 +1,21 @@
+{
+ "ad": "m3_dusman_tayfa",
+ "hat": "chibi",
+ "chibi": {
+  "tip": "iskelet_haydut",
+  "sapka_ek": "bandana",
+  "sag_el": "kilic",
+  "sol_el": "yok",
+  "goz_bandi": false,
+  "animasyonlar": [
+   "idle",
+   "attack",
+   "hit",
+   "death",
+   "cheer"
+  ],
+  "sapka_renk": "#a02020",
+  "sapka_ikinci": "#f0f0f0"
+ },
+ "cikti": "varliklar/uretilen/karakterler/m3_dusman_tayfa_sprite_sheet.png"
+}
