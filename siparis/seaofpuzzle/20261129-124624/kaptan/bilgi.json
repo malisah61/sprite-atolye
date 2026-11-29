@@ -1,0 +1,40 @@
+{
+ "ad": "kaptan",
+ "hat": "kiyafet",
+ "kiyafet": {
+  "ten": [
+   0.9,
+   0.7,
+   0.55
+  ],
+  "sac": [
+   0.9,
+   0.9,
+   0.88
+  ],
+  "gomlek": [
+   0.95,
+   0.95,
+   0.95
+  ],
+  "yelek": [
+   0.15,
+   0.2,
+   0.45
+  ],
+  "pantolon": [
+   0.15,
+   0.15,
+   0.2
+  ],
+  "sapka": [
+   0.15,
+   0.2,
+   0.45
+  ],
+  "sapka_tur": "kaptan",
+  "alet": "durbun",
+  "sakal": true
+ },
+ "cikti": "varliklar/uretilen/karakterler/kaptan_sprite_sheet.png"
+}
