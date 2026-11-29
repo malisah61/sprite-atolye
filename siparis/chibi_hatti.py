@@ -141,8 +141,8 @@ def kategori(ad):
 
 
 RIG, ana = ice_al(TIP)
-ana_aksiyon = set(bpy.data.actions)
-print("  tip:", TIP, "aksiyon:", len(ana_aksiyon), flush=True)
+ana_aksiyon = {a.name for a in bpy.data.actions}
+print("  tip:", TIP, "aksiyon:", len(ana_aksiyon), sorted(ana_aksiyon)[:6], flush=True)
 
 # ana tipin parçaları ve eşyaları
 nesne = {o.name: o for o in ana if o.type == "MESH"}
@@ -208,8 +208,9 @@ for t, isler in istek.items():
             bpy.data.objects.remove(o, do_unlink=True)
     print(f"  {t}: {[o.name for o in al]}", flush=True)
 for a in list(bpy.data.actions):
-    if a not in ana_aksiyon:
+    if a.name not in ana_aksiyon:
         bpy.data.actions.remove(a)
+print("  kalan aksiyon:", len(bpy.data.actions), flush=True)
 
 # ------------------------------------------------------------------ boyama (palet hücreleri, gölge korunur)
 R = {k: renk(v) for k, v in (K.get("renk") or {}).items()}
