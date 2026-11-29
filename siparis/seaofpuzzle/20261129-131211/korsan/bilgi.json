@@ -1,0 +1,40 @@
+{
+ "ad": "korsan",
+ "hat": "kiyafet",
+ "kiyafet": {
+  "ten": [
+   0.96,
+   0.78,
+   0.6
+  ],
+  "sac": [
+   0.25,
+   0.15,
+   0.08
+  ],
+  "gomlek": [
+   0.95,
+   0.95,
+   0.9
+  ],
+  "yelek": [
+   0.6,
+   0.15,
+   0.12
+  ],
+  "pantolon": [
+   0.2,
+   0.25,
+   0.45
+  ],
+  "sapka": [
+   0.12,
+   0.1,
+   0.1
+  ],
+  "sapka_tur": "uckose",
+  "alet": "kilic",
+  "sakal": true
+ },
+ "cikti": "varliklar/uretilen/karakterler/korsan_sprite_sheet.png"
+}
