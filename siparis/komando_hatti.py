@@ -2,9 +2,10 @@
 iskeletine oturtur, Komando'nun kendi sahnesi/kamerasıyla 8 yönlü, 8 animasyonlu sprite sayfası çıkarır.
 Çıktı Komando'nun mevcut sayfalarıyla AYNI düzende (128 px kare, slot düzeni, json) → oyunda değişiklik gerekmez.
 
-Kullanım (Komando reposu KOMANDO_DIR klasöründe olmalı):
+Kullanım (KOMANDO_DIR'de tools/blender/asker.py yoksa siparis/iskelet/ ortak kopyası kullanılır):
   blender -b --python siparis/komando_hatti.py -- model.ply cikis_klasoru ad [ekipman,virgullu] [--quick]
   ekipman: rifle, webbing, canteen, knife, belt (Komando asker.py ile aynı adlar) + başlık: helmet / beret / cap
+  korsan: tricorn, bandana, cutlass, pistol, hook, sash, spear, hammer
 
 Adımlar:
  1) Komando sahnesi (asker.setup_scene: 50° kamera, ortho 4.2, güneş, gölge yakalayıcı zemin)
@@ -33,7 +34,12 @@ EKIPMAN = [e for e in (argv[3].split(",") if len(argv) > 3 and not argv[3].start
 QUICK = "--quick" in argv
 ON_ACI = 270.0  # TripoSR: ön yüz +X → 270° ile -Y (Blender önü)
 
+# İskelet/sahne betikleri: hedef repoda (Komando) varsa onunkiler, yoksa atölyenin ortak kopyası (siparis/iskelet/)
+ORTAK = os.path.join(os.path.dirname(os.path.abspath(__file__)), "iskelet")
 KOMANDO = os.path.abspath(os.environ.get("KOMANDO_DIR", "komando"))
+if not os.path.isfile(os.path.join(KOMANDO, "tools", "blender", "asker.py")):
+    KOMANDO = ORTAK
+print("iskelet betikleri:", KOMANDO, flush=True)
 sys.path.insert(0, os.path.join(KOMANDO, "tools", "blender"))
 os.chdir(KOMANDO)  # asker2 UAL dosyasını göreli yoldan açar
 import asker as A  # noqa: E402
@@ -247,6 +253,53 @@ o = {"head": bas, "head_color": (0.34, 0.37, 0.31), "gear": (0.30, 0.24, 0.16),
      "items": [e for e in EKIPMAN if e in ("rifle", "webbing", "canteen", "knife", "belt")]}
 if o["items"] or bas != "none":
     U.add_gear(rig, o)
+
+# korsan / denizci eşyaları (Sea of Puzzle vb.): tricorn, bandana, cutlass, pistol, hook, sash, spear, hammer
+KORSAN = ("tricorn", "bandana", "cutlass", "pistol", "hook", "sash", "spear", "hammer")
+if any(e in EKIPMAN for e in KORSAN):
+    B = U.BONE
+    hp = rig.matrix_world @ rig.pose.bones[B["head"]].head
+    sp = rig.matrix_world @ rig.pose.bones[B["spine"]].head
+    hb = rig.matrix_world @ rig.pose.bones[B["hips"]].head
+    hr = rig.matrix_world @ rig.pose.bones[B["hand_r"]].tail
+    hl = rig.matrix_world @ rig.pose.bones[B["hand_l"]].tail
+    celik = A.mat("korsan_celik", (0.80, 0.80, 0.86), 0.25)
+    altin = A.mat("korsan_altin", (0.85, 0.65, 0.15), 0.35)
+    tahta = A.mat("korsan_tahta", (0.40, 0.25, 0.12), 0.6)
+    top_z = hp.z + 0.20
+
+    def tak(ob, kemik, loc, rot=(0, 0, 0)):
+        A.attach(ob, rig, B[kemik], loc, rot)
+
+    if "tricorn" in EKIPMAN:  # üç köşeli kaptan şapkası
+        siyah = A.mat("korsan_sapka", (0.06, 0.05, 0.06), 0.6)
+        tak(A.cyl("tricorn_tac", 0.11, 0.13, 0.09, siyah, 12), "head", (hp.x, hp.y, top_z))
+        tak(A.cyl("tricorn_kenar", 0.24, 0.24, 0.03, siyah, 3), "head", (hp.x, hp.y, top_z - 0.05))
+        tak(A.cyl("tricorn_serit", 0.245, 0.245, 0.012, altin, 3), "head", (hp.x, hp.y, top_z - 0.035))
+    if "bandana" in EKIPMAN:
+        kirmizi = A.mat("korsan_bandana", (0.75, 0.10, 0.10), 0.7)
+        tak(A.sphere("bandana", 0.135, kirmizi, (1.0, 1.05, 0.5), 12, 6), "head", (hp.x, hp.y, top_z - 0.03))
+        tak(A.box("bandana_kuyruk", (0.06, 0.04, 0.14), kirmizi), "head", (hp.x, hp.y + 0.13, top_z - 0.09))
+    if "sash" in EKIPMAN:  # bel kuşağı
+        tak(A.cyl("kusak", 0.17, 0.17, 0.08, A.mat("korsan_kusak", (0.70, 0.12, 0.15), 0.7), 12), "hips",
+            (hb.x, hb.y, hb.z + 0.05))
+    if "pistol" in EKIPMAN:  # belde çakmaklı tabanca
+        tak(A.box("tabanca_kabza", (0.04, 0.05, 0.10), tahta), "hips", (hb.x - 0.17, hb.y - 0.06, hb.z + 0.02))
+        tak(A.box("tabanca_namlu", (0.03, 0.18, 0.03), A.mat("korsan_demir", (0.2, 0.2, 0.22), 0.3)), "hips",
+            (hb.x - 0.17, hb.y - 0.14, hb.z + 0.06))
+    if "cutlass" in EKIPMAN:  # sağ elde pala
+        tak(A.box("pala_ag", (0.02, 0.07, 0.55), celik), "hand_r", (hr.x, hr.y, hr.z - 0.32), (0, math.radians(8), 0))
+        tak(A.box("pala_siper", (0.10, 0.10, 0.03), altin), "hand_r", (hr.x, hr.y, hr.z - 0.04))
+    if "hammer" in EKIPMAN:  # sağ elde çekiç
+        tak(A.box("cekic_sap", (0.03, 0.03, 0.30), tahta), "hand_r", (hr.x, hr.y, hr.z - 0.15))
+        tak(A.box("cekic_bas", (0.12, 0.05, 0.05), A.mat("korsan_demir2", (0.3, 0.3, 0.32), 0.3)), "hand_r",
+            (hr.x, hr.y, hr.z - 0.30))
+    if "spear" in EKIPMAN:  # sağ elde mızrak
+        tak(A.cyl("mizrak_sap", 0.018, 0.018, 1.5, tahta, 6), "hand_r", (hr.x, hr.y, hr.z + 0.2))
+        tak(A.cyl("mizrak_uc", 0.04, 0.0, 0.16, celik, 6), "hand_r", (hr.x, hr.y, hr.z + 1.03))
+    if "hook" in EKIPMAN:  # sol elde kanca
+        tak(A.cyl("kanca", 0.06, 0.0, 0.14, celik, 8), "hand_l", (hl.x, hl.y, hl.z - 0.08), (math.pi, 0, 0))
+    print("  korsan eşyası:", ",".join(e for e in EKIPMAN if e in KORSAN), flush=True)
 
 # ---------------------------------------------------------------- render (asker2.render_outfit ile aynı düzen)
 anims = U.ANIMS if not QUICK else [a for a in U.ANIMS if a[0] in ("idle", "walk", "death")]
