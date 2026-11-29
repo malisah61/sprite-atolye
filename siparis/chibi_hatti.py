@@ -91,8 +91,8 @@ ROL = {
 }
 
 F = int(K.get("kare", 128))
-ELEV = float(K.get("_aci", 40.0))
-OLCEK = float(K.get("_olcek", 3.4))
+ELEV = float(K.get("_aci", 35.0))
+OLCEK = float(K.get("_olcek", 3.0))
 YER = 0.2   # zemin noktası karenin altından bu oranda yukarıda
 
 
@@ -339,6 +339,24 @@ def yumusak(ob, bevel=0.0):
         m.segments = 2
 
 
+def yarim_kure(ad, r, merkez, olcek, segment=24):
+    """Üst yarım küre (alt kenarı merkezde): şapka tepesi, bandana — yüzü kapatmaz."""
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=r, location=merkez, segments=segment, ring_count=segment // 2)
+    o = bpy.context.object
+    o.name = ad
+    import bmesh
+    bm = bmesh.new()
+    bm.from_mesh(o.data)
+    bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.co.z < -1e-4], context="VERTS")
+    bm.to_mesh(o.data)
+    bm.free()
+    o.scale = olcek
+    m = o.modifiers.new("kalinlik", "SOLIDIFY")
+    m.thickness = r * 0.06
+    yumusak(o)
+    return o
+
+
 def ekle(ob, mat):
     ob.data.materials.clear()
     ob.data.materials.append(mat)
@@ -361,41 +379,34 @@ sapka_ek = (K.get("sapka_ek") or "yok").lower()
 if sapka_ek != "yok":
     m1 = duz_mat("sapka", K.get("sapka_renk", "#2a2a33"))
     m2 = duz_mat("sapka2", K.get("sapka_ikinci", "#e0b84a"))
+    KAS = BALT + BH * 0.64      # kaş üstü: şapka/bandana kenarı burada biter, yüz açık kalır
     if sapka_ek in ("uckose", "kaptan"):
         buyuk = 1.12 if sapka_ek == "kaptan" else 1.0
-        z0 = BUST - BH * 0.30
-        bpy.ops.mesh.primitive_uv_sphere_add(radius=BW * 0.40 * buyuk, location=(BX, BY, z0 + BH * 0.10), segments=20, ring_count=10)
-        tepe = bpy.context.object
-        tepe.name = "sapka_tepe"
-        tepe.scale = (1.0, 0.95, 0.75)
-        yumusak(tepe)
+        z0 = BALT + BH * 0.72
+        tepe = yarim_kure("sapka_tepe", BW * 0.46, (BX, BY, z0), (1.0, BD / BW, (BUST + BH * 0.12 - z0) / (BW * 0.46)))
         ekle(tepe, m1)
-        ucgen_kenar(BW * 0.80 * buyuk, BH * 0.10, z0, m1, "sapka_kenar")
+        ucgen_kenar(BW * 0.66 * buyuk, BH * 0.07, z0, m1, "sapka_kenar")
         if sapka_ek == "kaptan":
-            ucgen_kenar(BW * 0.84 * buyuk, BH * 0.05, z0 - BH * 0.03, m2, "sapka_serit")
+            ucgen_kenar(BW * 0.69 * buyuk, BH * 0.035, z0 - BH * 0.02, m2, "sapka_serit")
     elif sapka_ek == "bandana":
-        bpy.ops.mesh.primitive_uv_sphere_add(radius=BW * 0.56, location=(BX, BY, BUST - BH * 0.34), segments=24, ring_count=12)
-        b = bpy.context.object
-        b.name = "bandana"
-        b.scale = (1.0, BD / BW * 1.02, 0.78)
-        yumusak(b)
+        b = yarim_kure("bandana", BW * 0.55, (BX, BY, KAS), (1.0, BD / BW * 1.04, (BUST + BH * 0.04 - KAS) / (BW * 0.55)))
         ekle(b, m1)
-        for i, (dx, dz, s) in enumerate(((0.0, 0.0, 0.16), (0.07, -0.12, 0.11), (-0.06, -0.15, 0.10))):
-            bpy.ops.mesh.primitive_uv_sphere_add(radius=BW * s, location=(BX + BW * dx, BY + BD * 0.55, BUST - BH * (0.45 - dz)),
+        for i, (dx, dz, s_) in enumerate(((0.0, 0.0, 0.13), (0.08, -0.12, 0.09), (-0.07, -0.16, 0.08))):
+            bpy.ops.mesh.primitive_uv_sphere_add(radius=BW * s_, location=(BX + BW * dx, BY + BD * 0.53, KAS + BH * (0.06 + dz)),
                                                  segments=12, ring_count=8)
             d = bpy.context.object
             d.name = f"bandana_dugum{i}"
             yumusak(d)
             ekle(d, m1)
         if K.get("sapka_ikinci"):   # puantiye
-            for i in range(10):
-                a = i / 10 * 2 * math.pi
-                bpy.ops.mesh.primitive_uv_sphere_add(radius=BW * 0.06, segments=8, ring_count=6,
-                                                     location=(BX + math.cos(a) * BW * 0.42, BY + math.sin(a) * BD * 0.43,
-                                                               BUST - BH * (0.18 + 0.12 * (i % 2))))
+            for i in range(12):
+                a = i / 12 * 2 * math.pi
+                bpy.ops.mesh.primitive_uv_sphere_add(radius=BW * 0.055, segments=8, ring_count=6,
+                                                     location=(BX + math.cos(a) * BW * 0.50, BY + math.sin(a) * BD * 0.52,
+                                                               KAS + BH * (0.12 + 0.12 * (i % 2))))
                 d = bpy.context.object
                 d.name = f"puan{i}"
-                d.scale = (1, 1, 0.5)
+                d.scale = (1, 1, 0.6)
                 ekle(d, m2)
     elif sapka_ek == "fes":
         bpy.ops.mesh.primitive_cone_add(vertices=20, radius1=BW * 0.30, radius2=BW * 0.25, depth=BH * 0.40,
@@ -408,22 +419,22 @@ if sapka_ek != "yok":
         ekle(bpy.context.object, m2)
 
 if K.get("sakal"):
-    bpy.ops.mesh.primitive_uv_sphere_add(radius=1.0, location=(BX, BON + BD * 0.16, BALT + BH * 0.16), segments=20, ring_count=10)
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=1.0, location=(BX, BON + BD * 0.10, BALT + BH * 0.13), segments=20, ring_count=10)
     s = bpy.context.object
     s.name = "sakal"
-    s.scale = (BW * 0.40, BD * 0.22, BH * 0.30)
+    s.scale = (BW * 0.30, BD * 0.14, BH * 0.17)
     yumusak(s)
     ekle(s, duz_mat("sakal", K["sakal"]))
 
 if K.get("goz_bandi"):
     mb = duz_mat("bant", "#141414")
-    bpy.ops.mesh.primitive_torus_add(major_radius=1.0, minor_radius=0.025, location=(BX, BY, BALT + BH * 0.55),
-                                     rotation=(0, math.radians(-14), 0))
+    bpy.ops.mesh.primitive_torus_add(major_radius=1.0, minor_radius=0.018, location=(BX, BY, BALT + BH * 0.52),
+                                     rotation=(0, math.radians(-12), 0))
     t = bpy.context.object
     t.name = "bant"
-    t.scale = (BW * 0.53, BD * 0.53, 1.0)
+    t.scale = (BW * 0.505, BD * 0.505, 1.0)
     ekle(t, mb)
-    bpy.ops.mesh.primitive_uv_sphere_add(radius=BW * 0.11, location=(BX + BW * 0.2, BON - 0.01, BALT + BH * 0.47),
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=BW * 0.11, location=(BX + BW * 0.19, BON + 0.01, BALT + BH * 0.45),
                                          segments=12, ring_count=8)
     g = bpy.context.object
     g.name = "goz_bandi"
@@ -560,7 +571,7 @@ for ai, (ad, act, n, fps, dongu) in enumerate(anims):
 
 # büyük tanıtım görseli: güneydoğu, bekleme
 RIG.animation_data.action = anims[0][1] if anims else None
-RIG.matrix_world = Matrix.Rotation(math.radians(90 - 45 * 1), 4, "Z") @ TABAN
+RIG.matrix_world = Matrix.Rotation(math.radians(90 - 45 * 2 + 20), 4, "Z") @ TABAN
 sc.frame_set(int(anims[0][1].frame_range[0]) if anims else 1)
 sc.render.resolution_x = sc.render.resolution_y = 512
 sc.render.filepath = os.path.join(OUT, "gorsel.png")
