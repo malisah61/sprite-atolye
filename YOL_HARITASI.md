@@ -116,3 +116,11 @@ Her gece bir madde (ya da büyük bir maddenin bir parçası) yapılır. ✅ bit
 - 24 Kasım (gündüz, kullanıcıyla): Z-Image + Qwen denemeleri, 2 fil-kedi üretimi, Ressam kurulumu/testi, animatör hata ayıklama → +~1,2 $. Ay toplamı tahmini ~9-10 $ (20 $ sınırının altında).
 - 25 Kasım gece: motor kullanılmadı → +0 $. Ay toplamı tahmini ~9-10 $.
 - 26 Kasım gece: motor kullanılmadı → +0 $ (gün içi sipariş üretimleri bu tahmine dahil değil).
+
+## Sipariş entegrasyonu (29 Kasım, kullanıcıyla)
+- ✅ `siparis.yml` satır içi `icerik` + `etiket` girdileri; `siparis/atolye.py` (ver / ver-repo / durum / bekle / al / son, izgara.png);
+  `SIPARIS.md` rehberi. Deneme: `siparis/sprite-atolye/20261129-134636-test1` (kıyafet korsan + sandık ikonu, 8 dk).
+- ⏭️ Kıyafet hattı **Puzzle Pirates tarzı** (kullanıcı ekran görüntüleri gönderdi): baş ~1/3 boy, kısa kalın bacak/kol, tombul gövde,
+  büyük şapkalar, parlak renkler, kalın koyu dış hat, ~45° izometrik. Bugün başka bir oturum (Sea of Puzzle) `kiyafet_hatti.py` üzerinde
+  çalışıyordu (baş büyütme denendi, kapatıldı) — o iş bitince devralınacak. Yöntem önerisi: ağda baş/bacak orantısını değiştirirken
+  kemik başlarını da aynı oranla taşı, kalça yükseklik anahtarlarını bacak oranıyla ölçekle (ayak kaymasın).
