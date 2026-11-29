@@ -471,7 +471,8 @@ PIVOT = [round(pv.x * F, 1), round((1 - pv.y) * F, 1)]
 
 def aksiyon(ad):
     for a in bpy.data.actions:
-        if a.name == ad or a.name.endswith("|" + ad) or a.name.split(".")[0] == ad:
+        n = a.name.split(".")[0]
+        if n == ad or n.endswith("|" + ad) or n == f"{ad}_{RIG.name.split('.')[0]}" or n == ad + "_Rig":
             return a
     return None
 
