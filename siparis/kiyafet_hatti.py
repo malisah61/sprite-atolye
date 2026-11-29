@@ -158,6 +158,24 @@ for p in body.data.polygons:
     p.material_index = SIRA.index(max(oy, key=oy.get))
     p.use_smooth = True
 
+# ---------------------------------------------------------------- büyük baş (çizgi film oranı)
+# Dinlenme pozundaki ağda baş köşeleri boyun noktası etrafında büyütülür; ağırlıkla karışır (boyun yumuşak geçer).
+# İskelet bu ağı deforme ettiği için her hareket karesinde kendiliğinden geçerli olur.
+if abs(BAS_OLCEK - 1.0) > 1e-3:
+    bas_g = {i for i, n in gad.items() if "head" in n.lower()}
+    pb = rig.pose.bones[B["head"]]
+    boyun = body.matrix_world.inverted() @ (rig.matrix_world @ pb.bone.head_local)
+    sayi = 0
+    for v in body.data.vertices:
+        w = sum(g.weight for g in v.groups if g.group in bas_g)
+        if w > 0.0:
+            f = 1.0 + (BAS_OLCEK - 1.0) * min(1.0, w)
+            v.co = boyun + (v.co - boyun) * f
+            sayi += 1
+    body.data.update()
+    bpy.context.view_layer.update()
+    print(f"  baş büyütüldü: x{BAS_OLCEK} ({sayi} köşe)", flush=True)
+
 # ---------------------------------------------------------------- aksesuarlar
 B = U.BONE
 
@@ -268,18 +286,6 @@ elif alet == "kese":
 elif alet == "mizrak":
     tak(A.cyl("mizrak_sap", 0.018, 0.018, 1.5, tahta, 6), "hand_r", (hr.x, hr.y, hr.z + 0.2))
     tak(A.cyl("mizrak_uc", 0.04, 0.0, 0.16, celik, 6), "hand_r", (hr.x, hr.y, hr.z + 1.03))
-bas_kemigi = rig.pose.bones[B["head"]]
-# hareket kayıtları baş ölçeğini her karede 1'e çekiyor: baş kemiğinin ölçek eğrilerini kaldır
-for act in bpy.data.actions:
-    for fc in [f for f in act.fcurves if f.data_path == f'pose.bones["{B["head"]}"].scale']:
-        act.fcurves.remove(fc)
-
-
-def bas_buyut():
-    bas_kemigi.scale = (BAS_OLCEK, BAS_OLCEK, BAS_OLCEK)
-
-
-bas_buyut()
 print(f"  {AD}: şapka={tur} alet={alet} etek={bool(K.get('etek'))} çocuk={bool(K.get('cocuk'))}", flush=True)
 
 # ---------------------------------------------------------------- render (komando_hatti ile aynı sayfa düzeni)
@@ -308,7 +314,6 @@ for anim, act_name, n, fps, loop in anims:
         for i in range(n):
             t = i / n if loop else i / max(1, n - 1)
             sc.frame_set(int(round(f0 + span * t)))
-            bas_buyut()
             bpy.context.view_layer.update()
             sc.render.filepath = tmp_png
             bpy.ops.render.render(write_still=True)
