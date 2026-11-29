@@ -1,0 +1,41 @@
+{
+ "ad": "falci",
+ "hat": "kiyafet",
+ "kiyafet": {
+  "ten": [
+   0.8,
+   0.6,
+   0.45
+  ],
+  "sac": [
+   0.15,
+   0.1,
+   0.1
+  ],
+  "gomlek": [
+   0.5,
+   0.25,
+   0.6
+  ],
+  "yelek": [
+   0.85,
+   0.7,
+   0.2
+  ],
+  "pantolon": [
+   0.45,
+   0.2,
+   0.5
+  ],
+  "sapka": [
+   0.85,
+   0.7,
+   0.2
+  ],
+  "sapka_tur": "bandana",
+  "alet": "kure",
+  "sakal": false,
+  "etek": true
+ },
+ "cikti": "varliklar/uretilen/karakterler/falci_sprite_sheet.png"
+}
