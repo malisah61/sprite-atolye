@@ -1,0 +1,17 @@
+{
+ "ad": "riza",
+ "tarif": "old shipwright carpenter, grey hair and beard, brown work shirt, leather apron, holding a hammer, cute cartoon style, bright saturated colors, thick clean outlines, Puzzle-Pirates-like whimsical look but original design",
+ "secilen": 1,
+ "puan": [
+  null,
+  null
+ ],
+ "gpu_sn": 0,
+ "toplam_sn": 0,
+ "dersler": null,
+ "hat": "komando",
+ "ekipman": [
+  "hammer"
+ ],
+ "cikti": "varliklar/uretilen/karakterler/riza_sprite_sheet.png"
+}

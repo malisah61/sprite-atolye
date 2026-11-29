@@ -1,0 +1,20 @@
+{
+ "ad": "korsan",
+ "tarif": "young pirate captain, black tricorn hat with gold trim, eyepatch, short brown beard, red vest over white shirt, blue trousers, brown boots, cutlass on belt, cute cartoon style, bright saturated colors, thick clean outlines, Puzzle-Pirates-like whimsical look but original design",
+ "secilen": 1,
+ "puan": [
+  null,
+  null
+ ],
+ "gpu_sn": 0,
+ "toplam_sn": 0,
+ "dersler": null,
+ "hat": "komando",
+ "ekipman": [
+  "tricorn",
+  "cutlass",
+  "pistol",
+  "sash"
+ ],
+ "cikti": "varliklar/uretilen/karakterler/korsan_sprite_sheet.png"
+}
