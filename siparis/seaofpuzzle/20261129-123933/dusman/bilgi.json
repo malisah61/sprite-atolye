@@ -1,0 +1,40 @@
+{
+ "ad": "dusman",
+ "hat": "kiyafet",
+ "kiyafet": {
+  "ten": [
+   0.9,
+   0.7,
+   0.55
+  ],
+  "sac": [
+   0.1,
+   0.1,
+   0.1
+  ],
+  "gomlek": [
+   0.2,
+   0.2,
+   0.22
+  ],
+  "yelek": [
+   0.45,
+   0.1,
+   0.1
+  ],
+  "pantolon": [
+   0.15,
+   0.15,
+   0.15
+  ],
+  "sapka": [
+   0.08,
+   0.08,
+   0.08
+  ],
+  "sapka_tur": "uckose",
+  "alet": "kilic",
+  "sakal": true
+ },
+ "cikti": "varliklar/uretilen/karakterler/dusman_sprite_sheet.png"
+}
