@@ -7,6 +7,7 @@ siparis.json biçimi (liste):
   {"ad": "alman_dag", "tarif": "İngilizce tarif", "tur": "karakter|dusman|esya|...", "stil": "other|pixel|cartoon|chibi|dark",
    "adet": 2, "seed": 7, "hat": "komando" (isteğe bağlı: 3D + UAL ile 8 yön sprite sayfası), "ekipman": ["rifle", "helmet"],
    "hat": "kiyafet" + "kiyafet": {renkler, sapka_tur, alet, ...} → motorsuz, ortak gövdeden 8 yön sayfası (siparis/kiyafet_hatti.py),
+   "hat": "chibi" + "chibi": {tip, parcalar, renk, sapka_ek, sag_el, ...} → motorsuz, KayKit (CC0) büyük başlı karakterler (siparis/chibi_hatti.py),
    "boyut": [1024, 1024], "referans": "assets/kartlar/x.png" (isteğe bağlı, IP-Adapter kimlik), "ref_scale": 0.55, "aday": 2 (isteğe bağlı: elle aday seçimi), "cikti": "assets/sprites/alman_dag_sprite_sheet.png" (isteğe bağlı hedef yol)}
 """
 import base64
@@ -97,6 +98,16 @@ def figur_sayisi(png_bytes):
 def uret(yol, ad, cikis):
     s = [x for x in oku(yol) if temiz_ad(x["ad"]) == ad][0]
     os.makedirs(cikis, exist_ok=True)
+    if s.get("hat") == "chibi":
+        # chibi hattı: KayKit (CC0) karakterleri giydirilir/boyanır, Blender'da 8 yön render; motor kullanılmaz
+        json.dump(s.get("chibi", {}), open(f"{cikis}/chibi.json", "w"), ensure_ascii=False, indent=1)
+        json.dump({"ad": ad, "hat": "chibi", "chibi": s.get("chibi", {}), "cikti": s.get("cikti", "")},
+                  open(f"{cikis}/bilgi.json", "w"), ensure_ascii=False, indent=1)
+        print("chibi hattı (motorsuz):", json.dumps(s.get("chibi", {}), ensure_ascii=False))
+        out = os.environ.get("GITHUB_OUTPUT")
+        if out:
+            open(out, "a").write("hat=chibi\nekipman=\n")
+        return
     if s.get("hat") == "kiyafet":
         # kıyafet hattı: motor (Modal) kullanılmaz; ortak gövde + kıyafet sözlüğü Blender'da render edilir
         json.dump(s.get("kiyafet", {}), open(f"{cikis}/kiyafet.json", "w"), ensure_ascii=False, indent=1)

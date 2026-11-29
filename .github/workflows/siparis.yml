@@ -156,12 +156,12 @@ jobs:
           python3 uc_boyut/gorselden_3d.py $D/gorsel.png $D/model.glb 256 2>&1 | grep -v Warning || true
           ls -la $D
       - uses: actions/cache/restore@v4
-        if: ${{ steps.g.outputs.hat == 'komando' || steps.g.outputs.hat == 'kiyafet' }}
+        if: ${{ steps.g.outputs.hat == 'komando' || steps.g.outputs.hat == 'kiyafet' || steps.g.outputs.hat == 'chibi' }}
         with:
           path: /opt/blender-4.2.3-linux-x64
           key: blender-4.2.3-opt
       - name: Blender kur
-        if: ${{ steps.g.outputs.hat == 'komando' || steps.g.outputs.hat == 'kiyafet' }}
+        if: ${{ steps.g.outputs.hat == 'komando' || steps.g.outputs.hat == 'kiyafet' || steps.g.outputs.hat == 'chibi' }}
         run: |
           if [ ! -x /opt/blender-4.2.3-linux-x64/blender ]; then
             F=blender-4.2.3-linux-x64.tar.xz
@@ -191,6 +191,40 @@ jobs:
           Q=""; [ "${{ inputs.hizli }}" = "true" ] && Q="--quick"
           /opt/blender-4.2.3-linux-x64/blender -b --python siparis/kiyafet_hatti.py -- $D "${{ matrix.ad }}" $D/kiyafet.json $Q 2>&1 \
             | grep -E "şapka|baş|şekil|tamam|YAZILDI|Error|rror:|Traceback|line [0-9]" | tail -40
+          ls $D/*_sprite_sheet.png
+          python3 siparis/onizleme.py $D/${{ matrix.ad }}_sprite_sheet.png $D/onizleme.png
+      - uses: actions/cache/restore@v4
+        if: ${{ steps.g.outputs.hat == 'chibi' }}
+        id: kk
+        with:
+          path: /opt/kaykit
+          key: kaykit-v1
+      - name: KayKit karakterleri (CC0) indir
+        if: ${{ steps.g.outputs.hat == 'chibi' && steps.kk.outputs.cache-hit != 'true' }}
+        run: |
+          mkdir -p /opt/kaykit
+          for r in KayKit-Character-Pack-Adventures-1.0:addons/kaykit_character_pack_adventures/Characters/gltf \
+                   KayKit-Character-Pack-Skeletons-1.0:addons/kaykit_character_pack_skeletons/Characters/gltf; do
+            n=${r%%:*}; d=${r#*:}
+            git clone -q --depth 1 --filter=blob:none --sparse https://github.com/KayKit-Game-Assets/$n.git /opt/kaykit/$n
+            git -C /opt/kaykit/$n sparse-checkout set "$d"
+          done
+          du -sh /opt/kaykit/*
+      - uses: actions/cache/save@v4
+        if: ${{ steps.g.outputs.hat == 'chibi' && steps.kk.outputs.cache-hit != 'true' }}
+        continue-on-error: true
+        with:
+          path: /opt/kaykit
+          key: kaykit-v1
+      - name: Chibi hattı (KayKit CC0, motorsuz)
+        if: ${{ steps.g.outputs.hat == 'chibi' }}
+        env:
+          KAYKIT_DIR: /opt/kaykit
+        run: |
+          D=/tmp/cikti/${{ matrix.ad }}
+          Q=""; [ "${{ inputs.hizli }}" = "true" ] && Q="--quick"
+          /opt/blender-4.2.3-linux-x64/blender -b --python siparis/chibi_hatti.py -- $D "${{ matrix.ad }}" $D/chibi.json $Q 2>&1 \
+            | grep -E "  |tamam|YAZILDI|UYARI|Error|rror:|Traceback|line [0-9]" | grep -v "^Fra:" | tail -60
           ls $D/*_sprite_sheet.png
           python3 siparis/onizleme.py $D/${{ matrix.ad }}_sprite_sheet.png $D/onizleme.png
       - uses: actions/upload-artifact@v4
