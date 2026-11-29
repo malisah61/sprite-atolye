@@ -9,7 +9,7 @@ kiyafet.json (Sea of Puzzle karakter.gd PALETLER ile aynı anahtarlar; renkler s
   {"ten", "sac", "gomlek", "yelek", "pantolon", "sapka", "sapka_tur": uckose|bandana|kaptan|fes|migfer|yok,
    "sakal": bool, "alet": kilic|tahta_kilic|kupa|cekic|durbun|kure|kese|mizrak|yok, "etek": bool, "cocuk": bool,
    "bot": renk (isteğe bağlı)}
-Görünüm: Komando askerleriyle aynı gerçekçi 3D ışık ve gölge; kamera 45°, Komando'dan biraz yakın.
+Görünüm: Puzzle Pirates gibi çizgi film (toon gölgeleme + dış hat, biraz büyük baş); kamera 40°.
 """
 import json
 import math
@@ -34,11 +34,43 @@ os.chdir(ORTAK)
 import asker as A  # noqa: E402
 import asker2 as U  # noqa: E402
 
-# görünüm: Komando askerleriyle aynı gerçekçi ışık/gölge/malzeme (asker.setup_scene). Kamera açısı Komando'nunkine
-# yakın; karakter oyunda okunsun diye biraz daha yakın çekilir (kiyafet.json'da "_aci"/"_ortho" ile değişir).
-A.ELEVATION = float(K.get("_aci", 45.0))
+# görünüm: Puzzle Pirates gibi çizgi film — düz renk bantlı gölgeleme (Toon BSDF + ortam dolgusu), ince koyu dış hat,
+# biraz büyük baş. Kamera 40° (kasabanın eğik bakışı). kiyafet.json'da "_aci", "_ortho", "_bas" ile değişir.
+A.ELEVATION = float(K.get("_aci", 40.0))
 A.ORTHO = float(K.get("_ortho", 2.7))
-A.SAMPLES = 24 if not QUICK else 8
+A.SAMPLES = 16 if not QUICK else 8
+BAS_OLCEK = float(K.get("_bas", 1.22))
+ORTAM = 0.5   # gölgede kalan yüzün rengi = taban rengin %50'si (siyaha düşmesin)
+
+
+def toon_mat(name, color, rough=0.8, isik=0.0):
+    key = (name, tuple(color), isik)
+    if key in A._materials:
+        return A._materials[key]
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    nt = m.node_tree
+    for n in list(nt.nodes):
+        nt.nodes.remove(n)
+    c = A.srgb(color)
+    out = nt.nodes.new("ShaderNodeOutputMaterial")
+    toon = nt.nodes.new("ShaderNodeBsdfToon")
+    toon.component = "DIFFUSE"
+    toon.inputs["Color"].default_value = c
+    toon.inputs["Size"].default_value = 0.55
+    toon.inputs["Smooth"].default_value = 0.06
+    em = nt.nodes.new("ShaderNodeEmission")
+    em.inputs["Color"].default_value = c
+    em.inputs["Strength"].default_value = ORTAM + isik
+    add = nt.nodes.new("ShaderNodeAddShader")
+    nt.links.new(toon.outputs[0], add.inputs[0])
+    nt.links.new(em.outputs[0], add.inputs[1])
+    nt.links.new(add.outputs[0], out.inputs["Surface"])
+    A._materials[key] = m
+    return m
+
+
+A.mat = toon_mat
 
 def renk(v, varsayilan=(0.5, 0.5, 0.5)):
     if v is None:
@@ -53,6 +85,22 @@ bpy.ops.wm.read_factory_settings(use_empty=True)
 A._materials.clear()
 A.setup_scene()
 sc = bpy.context.scene
+sc.world.node_tree.nodes["Background"].inputs[1].default_value = 0.15
+for ob in sc.objects:
+    if ob.type == "LIGHT":
+        ob.data.energy = 1.9
+        ob.data.angle = math.radians(2)
+sc.render.use_freestyle = True
+sc.render.line_thickness_mode = "ABSOLUTE"
+sc.render.line_thickness = 1.5
+fs = sc.view_layers[0].freestyle_settings
+sc.view_layers[0].use_freestyle = True
+hat = fs.linesets[0] if len(fs.linesets) else fs.linesets.new("hat")
+hat.select_by_visibility = True
+hat.select_silhouette = True
+hat.select_border = True
+hat.select_crease = False
+hat.linestyle.color = (0.10, 0.06, 0.04)
 
 # ---------------------------------------------------------------- gövde
 rig, body = U.load_ual()
@@ -148,6 +196,15 @@ celik = A.mat("k_celik", (0.82, 0.82, 0.88), 0.25)
 altin = A.mat("k_altin", (0.9, 0.7, 0.18), 0.35)
 tahta = A.mat("k_tahta", (0.45, 0.28, 0.12), 0.6)
 
+# yüz: çizgi film gözleri (beyaz + koyu göz bebeği) — mankenin yüzü boş
+goz_beyaz = toon_mat("k_goz_beyaz", (0.97, 0.97, 0.95), isik=0.3)
+goz_bebek = toon_mat("k_goz_bebek", (0.08, 0.06, 0.05))
+for yan in (-1, 1):
+    gx = hp.x + yan * bas_r * 0.36
+    gz = bas_z + bas_r * 0.12
+    tak(A.sphere("goz", bas_r * 0.2, goz_beyaz, (1.0, 0.5, 1.15), 10, 6), "head", (gx, bas_on + 0.012, gz))
+    tak(A.sphere("bebek", bas_r * 0.11, goz_bebek, (1.0, 0.5, 1.1), 8, 5), "head", (gx, bas_on - 0.0, gz - bas_r * 0.02))
+
 # saç (başın üstü ve arkası, yüz açık) ve sakal (çenede)
 tak(A.sphere("sac", bas_r * 1.08, m_sac, (1.0, 1.0, 0.7), 12, 8), "head", (hp.x, hp.y + bas_r * 0.3, bas_ust - bas_r * 0.45))
 if K.get("sakal"):
@@ -199,11 +256,8 @@ elif alet == "cekic":
 elif alet == "durbun":
     tak(A.cyl("durbun", 0.03, 0.04, 0.3, altin, 10), "hand_r", (hr.x, hr.y - 0.1, hr.z - 0.04), (math.radians(90), 0, 0))
 elif alet == "kure":
-    km = A.mat("k_kure", (0.55, 0.85, 1.0), 0.05)
-    em = km.node_tree.nodes["Principled BSDF"]
-    em.inputs["Emission Color"].default_value = (0.4, 0.8, 1.0, 1)
-    em.inputs["Emission Strength"].default_value = 1.5
-    tak(A.sphere("kure", 0.07, km, (1, 1, 1), 12, 8), "hand_r", (hr.x, hr.y - 0.04, hr.z - 0.02))
+    tak(A.sphere("kure", 0.07, toon_mat("k_kure", (0.55, 0.85, 1.0), isik=0.9), (1, 1, 1), 12, 8), "hand_r",
+        (hr.x, hr.y - 0.04, hr.z - 0.02))
 elif alet == "kese":
     tak(A.sphere("kese", 0.06, A.mat("k_kese", (0.55, 0.38, 0.18), 0.8), (1, 1, 1.2), 10, 6), "hips",
         (hb.x + 0.18, hb.y - 0.02, hb.z - 0.02))
@@ -211,6 +265,14 @@ elif alet == "kese":
 elif alet == "mizrak":
     tak(A.cyl("mizrak_sap", 0.018, 0.018, 1.5, tahta, 6), "hand_r", (hr.x, hr.y, hr.z + 0.2))
     tak(A.cyl("mizrak_uc", 0.04, 0.0, 0.16, celik, 6), "hand_r", (hr.x, hr.y, hr.z + 1.03))
+bas_kemigi = rig.pose.bones[B["head"]]
+
+
+def bas_buyut():
+    bas_kemigi.scale = (BAS_OLCEK, BAS_OLCEK, BAS_OLCEK)
+
+
+bas_buyut()
 print(f"  {AD}: şapka={tur} alet={alet} etek={bool(K.get('etek'))} çocuk={bool(K.get('cocuk'))}", flush=True)
 
 # ---------------------------------------------------------------- render (komando_hatti ile aynı sayfa düzeni)
@@ -223,7 +285,7 @@ sheet = np.zeros((rows * F, cols * F, 4), dtype=np.float32)
 tmp_png = os.path.join(tempfile.mkdtemp(), "f.png")
 layout = {"frame": F, "cols": cols, "slot": A.SLOT, "slots_per_row": A.SLOTS_PER_ROW,
           "directions": A.DIRS, "filter": "linear", "display_px": 160, "anims": {},
-          "kaynak": "Sprite Atölye kıyafet hattı (UAL gövde + kıyafet)"}
+          "kaynak": "Sprite Atölye kıyafet hattı (UAL gövde + kıyafet, çizgi film)"}
 slot = 0
 for anim, act_name, n, fps, loop in anims:
     act = bpy.data.actions[act_name]
@@ -239,6 +301,7 @@ for anim, act_name, n, fps, loop in anims:
         for i in range(n):
             t = i / n if loop else i / max(1, n - 1)
             sc.frame_set(int(round(f0 + span * t)))
+            bas_buyut()
             bpy.context.view_layer.update()
             sc.render.filepath = tmp_png
             bpy.ops.render.render(write_still=True)

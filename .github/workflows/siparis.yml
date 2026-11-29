@@ -50,8 +50,37 @@ jobs:
           IN_SADECE: ${{ inputs.sadece }}
         run: python3 siparis/siparis.py liste "hedef/$IN_DOSYA" "$IN_SADECE"
 
+  blender:
+    # Blender'ı bir kez indirir ve önbelleğe koyar; matris işleri oradan alır (9 iş aynı anda indirince site 403 veriyordu)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/cache/restore@v4
+        id: c
+        with:
+          path: /opt/blender-4.2.3-linux-x64
+          key: blender-4.2.3-opt
+      - name: İndir (ana site + yedek aynalar)
+        if: steps.c.outputs.cache-hit != 'true'
+        run: |
+          F=blender-4.2.3-linux-x64.tar.xz
+          for u in https://download.blender.org/release/Blender4.2/$F \
+                   https://mirror.clarkson.edu/blender/release/Blender4.2/$F \
+                   https://ftp.halifax.rwth-aachen.de/blender/release/Blender4.2/$F \
+                   https://mirrors.dotsrc.org/blender/blender-release/Blender4.2/$F; do
+            for i in 1 2; do
+              curl -fsSL --retry 2 -o /tmp/$F "$u" && tar -xJf /tmp/$F -C /opt && break 2
+              echo "olmadı: $u ($i)"; sleep 20
+            done
+          done
+          test -x /opt/blender-4.2.3-linux-x64/blender
+      - uses: actions/cache/save@v4
+        if: steps.c.outputs.cache-hit != 'true'
+        with:
+          path: /opt/blender-4.2.3-linux-x64
+          key: blender-4.2.3-opt
+
   uret:
-    needs: liste
+    needs: [liste, blender]
     runs-on: ubuntu-latest
     timeout-minutes: 90
     strategy:
@@ -107,15 +136,23 @@ jobs:
           D=/tmp/cikti/${{ matrix.ad }}
           python3 uc_boyut/gorselden_3d.py $D/gorsel.png $D/model.glb 256 2>&1 | grep -v Warning || true
           ls -la $D
+      - uses: actions/cache/restore@v4
+        if: ${{ steps.g.outputs.hat == 'komando' || steps.g.outputs.hat == 'kiyafet' }}
+        with:
+          path: /opt/blender-4.2.3-linux-x64
+          key: blender-4.2.3-opt
       - name: Blender kur
         if: ${{ steps.g.outputs.hat == 'komando' || steps.g.outputs.hat == 'kiyafet' }}
         run: |
-          for i in 1 2 3 4; do
-            curl -fsSL --retry 3 -o /tmp/blender.tar.xz https://download.blender.org/release/Blender4.2/blender-4.2.3-linux-x64.tar.xz \
-              && tar -xJf /tmp/blender.tar.xz -C /opt && break
-            echo "Blender indirme denemesi $i başarısız, tekrar"; sleep 15
-          done
-          rm -f /tmp/blender.tar.xz; test -x /opt/blender-4.2.3-linux-x64/blender
+          if [ ! -x /opt/blender-4.2.3-linux-x64/blender ]; then
+            F=blender-4.2.3-linux-x64.tar.xz
+            for u in https://download.blender.org/release/Blender4.2/$F https://mirror.clarkson.edu/blender/release/Blender4.2/$F \
+                     https://ftp.halifax.rwth-aachen.de/blender/release/Blender4.2/$F; do
+              curl -fsSL --retry 2 -o /tmp/$F "$u" && tar -xJf /tmp/$F -C /opt && break
+              sleep 20
+            done
+          fi
+          test -x /opt/blender-4.2.3-linux-x64/blender
           sudo apt-get install -y -qq libxi6 libxkbcommon0 libsm6 libxrender1 libgl1 >/dev/null
       - name: Komando hattı (UAL iskeleti, 8 yön sprite sayfası)
         if: ${{ steps.g.outputs.hat == 'komando' }}
