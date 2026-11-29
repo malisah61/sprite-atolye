@@ -1,0 +1,40 @@
+{
+ "ad": "selim",
+ "hat": "kiyafet",
+ "kiyafet": {
+  "ten": [
+   0.88,
+   0.68,
+   0.5
+  ],
+  "sac": [
+   0.1,
+   0.08,
+   0.05
+  ],
+  "gomlek": [
+   0.95,
+   0.8,
+   0.3
+  ],
+  "yelek": [
+   0.6,
+   0.35,
+   0.15
+  ],
+  "pantolon": [
+   0.35,
+   0.3,
+   0.25
+  ],
+  "sapka": [
+   0.95,
+   0.95,
+   0.9
+  ],
+  "sapka_tur": "fes",
+  "alet": "kese",
+  "sakal": true
+ },
+ "cikti": "varliklar/uretilen/karakterler/selim_sprite_sheet.png"
+}
