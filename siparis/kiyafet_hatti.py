@@ -163,7 +163,7 @@ for p in body.data.polygons:
 # İskelet bu ağı deforme ettiği için her hareket karesinde kendiliğinden geçerli olur.
 if abs(BAS_OLCEK - 1.0) > 1e-3:
     bas_g = {i for i, n in gad.items() if "head" in n.lower()}
-    pb = rig.pose.bones[B["head"]]
+    pb = rig.pose.bones[U.BONE["head"]]
     boyun = body.matrix_world.inverted() @ (rig.matrix_world @ pb.bone.head_local)
     sayi = 0
     for v in body.data.vertices:
