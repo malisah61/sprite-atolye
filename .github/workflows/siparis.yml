@@ -5,6 +5,7 @@ name: Sipariş (oyun repolarına toplu asset)
 # 8 animasyon sprite sayfası düzeninde render alınır (siparis/komando_hatti.py).
 # Çıktılar her zaman deneme-sonuclari dalına (siparis/<repo>/<zaman>/) yazılır.
 # AJAN_TOKEN secret'ı varsa hedef repoda assets/otomatik-<tarih> dalı açılıp PR gönderilir.
+run-name: "Sipariş ${{ inputs.hedef }} ${{ inputs.etiket }}"
 on:
   workflow_dispatch:
     inputs:
@@ -26,6 +27,12 @@ on:
       onceki:
         description: 'İsteğe bağlı: önceki sipariş klasörü (deneme-sonuclari, örn. siparis/komando/20261122-211143) — görseller yeniden üretilmez'
         default: ''
+      icerik:
+        description: 'İsteğe bağlı: sipariş JSON''u doğrudan (liste ya da {"siparisler": [...]}); doluysa hedef repodaki dosya yerine bu kullanılır'
+        default: ''
+      etiket:
+        description: 'İsteğe bağlı: çıktı klasörüne eklenen kısa ad (siparis/<repo>/<zaman>-<etiket>); siparis/atolye.py bununla bulur'
+        default: ''
 
 permissions:
   contents: write
@@ -44,6 +51,12 @@ jobs:
           path: hedef
           sparse-checkout: ${{ inputs.dosya }}
           sparse-checkout-cone-mode: false
+      - name: Satır içi sipariş (icerik)
+        if: ${{ inputs.icerik != '' }}
+        env:
+          IN_ICERIK: ${{ inputs.icerik }}
+          IN_DOSYA: ${{ inputs.dosya }}
+        run: mkdir -p "$(dirname "hedef/$IN_DOSYA")" && printf '%s' "$IN_ICERIK" > "hedef/$IN_DOSYA" && python3 -c "import json,sys; json.load(open(sys.argv[1]))" "hedef/$IN_DOSYA"
       - id: l
         env:
           IN_DOSYA: ${{ inputs.dosya }}
@@ -105,6 +118,12 @@ jobs:
             tools/blender
             kaynak/ual
           sparse-checkout-cone-mode: false
+      - name: Satır içi sipariş (icerik)
+        if: ${{ inputs.icerik != '' }}
+        env:
+          IN_ICERIK: ${{ inputs.icerik }}
+          IN_DOSYA: ${{ inputs.dosya }}
+        run: mkdir -p "$(dirname "hedef/$IN_DOSYA")" && printf '%s' "$IN_ICERIK" > "hedef/$IN_DOSYA" && python3 -c "import json,sys; json.load(open(sys.argv[1]))" "hedef/$IN_DOSYA"
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
@@ -195,10 +214,13 @@ jobs:
           pattern: siparis-*
           merge-multiple: true
       - name: Kaydet (deneme-sonuclari/siparis)
+        env:
+          IN_ETIKET: ${{ inputs.etiket }}
         run: |
           ls -R /tmp/cikti | head -50
           R=$(echo "${{ inputs.hedef }}" | cut -d/ -f2)
-          D="siparis/$R/$(date -u +%Y%m%d-%H%M%S)"
+          E=$(printf '%s' "$IN_ETIKET" | tr -c 'a-zA-Z0-9_-' '-' | cut -c1-40 | sed 's/-*$//')
+          D="siparis/$R/$(date -u +%Y%m%d-%H%M%S)${E:+-$E}"
           echo "D=$D" >> $GITHUB_ENV
           git config user.name "github-actions"; git config user.email "actions@github.com"
           for i in 1 2 3; do
