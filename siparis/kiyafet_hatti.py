@@ -37,7 +37,7 @@ import asker2 as U  # noqa: E402
 # görünüm: Komando askerleriyle aynı gerçekçi ışık/gölge/malzeme (asker.setup_scene). Kamera açısı Komando'nunkine
 # yakın; karakter oyunda okunsun diye biraz daha yakın çekilir (kiyafet.json'da "_aci"/"_ortho" ile değişir).
 A.ELEVATION = float(K.get("_aci", 45.0))
-A.ORTHO = float(K.get("_ortho", 3.0))
+A.ORTHO = float(K.get("_ortho", 2.7))
 A.SAMPLES = 24 if not QUICK else 8
 
 def renk(v, varsayilan=(0.5, 0.5, 0.5)):
@@ -120,7 +120,22 @@ hp = nokta("head")
 sp = nokta("spine")
 hb = nokta("hips")
 hr = nokta("hand_r", True)
-top_z = hp.z + 0.20
+# başın gerçek ölçüleri: gövde ağında baş kemiğine ait köşelerden (şapka yüzü kapatmasın)
+dg = bpy.context.evaluated_depsgraph_get()
+be = body.evaluated_get(dg)
+bas_kemik = {i for i, n in gad.items() if "head" in n.lower()}
+bas_v = [be.matrix_world @ be.data.vertices[i].co for i, v in enumerate(body.data.vertices)
+         if v.groups and max(v.groups, key=lambda g: g.weight).group in bas_kemik]
+if bas_v:
+    bas_ust = max(v.z for v in bas_v)
+    bas_alt = min(v.z for v in bas_v)
+    bas_r = max(max(v.x for v in bas_v) - min(v.x for v in bas_v), 0.16) / 2
+    bas_on = min(v.y for v in bas_v)
+else:
+    bas_ust, bas_alt, bas_r, bas_on = hp.z + 0.22, hp.z, 0.1, hp.y - 0.1
+bas_z = (bas_ust + bas_alt) / 2
+print(f"  baş: üst={bas_ust:.2f} alt={bas_alt:.2f} yarıçap={bas_r:.2f}", flush=True)
+top_z = bas_ust
 
 
 def tak(ob, kemik, loc, rot=(0, 0, 0)):
@@ -133,36 +148,38 @@ celik = A.mat("k_celik", (0.82, 0.82, 0.88), 0.25)
 altin = A.mat("k_altin", (0.9, 0.7, 0.18), 0.35)
 tahta = A.mat("k_tahta", (0.45, 0.28, 0.12), 0.6)
 
-# saç (başın arkası ve üstü) ve sakal
-tak(A.sphere("sac", 0.125, m_sac, (1.0, 1.0, 0.85), 12, 8), "head", (hp.x, hp.y + 0.03, top_z - 0.07))
+# saç (başın üstü ve arkası, yüz açık) ve sakal (çenede)
+tak(A.sphere("sac", bas_r * 1.08, m_sac, (1.0, 1.0, 0.7), 12, 8), "head", (hp.x, hp.y + bas_r * 0.3, bas_ust - bas_r * 0.45))
 if K.get("sakal"):
-    tak(A.sphere("sakal", 0.085, m_sac, (1.15, 0.7, 0.9), 10, 6), "head", (hp.x, hp.y - 0.08, hp.z + 0.04))
+    tak(A.sphere("sakal", bas_r * 0.7, m_sac, (1.2, 0.6, 0.8), 10, 6), "head", (hp.x, bas_on + 0.025, bas_alt + bas_r * 0.45))
 
 tur = K.get("sapka_tur", "yok")
 if tur == "uckose":
-    tak(A.cyl("tricorn_tac", 0.11, 0.13, 0.09, m_sapka, 12), "head", (hp.x, hp.y, top_z))
-    tak(A.cyl("tricorn_kenar", 0.24, 0.24, 0.03, m_sapka, 3), "head", (hp.x, hp.y, top_z - 0.05))
-    tak(A.cyl("tricorn_serit", 0.245, 0.245, 0.012, altin, 3), "head", (hp.x, hp.y, top_z - 0.035))
+    tak(A.cyl("tricorn_kenar", bas_r * 2.3, bas_r * 2.3, 0.025, m_sapka, 3), "head", (hp.x, hp.y, top_z - 0.01))
+    tak(A.cyl("tricorn_serit", bas_r * 2.33, bas_r * 2.33, 0.01, altin, 3), "head", (hp.x, hp.y, top_z + 0.004))
+    tak(A.cyl("tricorn_tac", bas_r * 0.95, bas_r * 1.1, 0.08, m_sapka, 12), "head", (hp.x, hp.y, top_z + 0.03))
 elif tur == "bandana":
-    tak(A.sphere("bandana", 0.135, m_sapka, (1.0, 1.05, 0.5), 12, 6), "head", (hp.x, hp.y, top_z - 0.03))
-    tak(A.box("bandana_kuyruk", (0.06, 0.04, 0.14), m_sapka), "head", (hp.x, hp.y + 0.13, top_z - 0.09))
+    tak(A.sphere("bandana", bas_r * 1.12, m_sapka, (1.0, 1.05, 0.55), 12, 6), "head", (hp.x, hp.y + 0.01, bas_ust - bas_r * 0.35))
+    tak(A.box("bandana_kuyruk", (0.05, 0.03, 0.11), m_sapka), "head", (hp.x, hp.y + bas_r * 1.05, bas_ust - bas_r * 0.9))
 elif tur == "kaptan":
-    tak(A.cyl("kaptan_sapka", 0.135, 0.13, 0.09, m_sapka, 14), "head", (hp.x, hp.y, top_z))
-    tak(A.box("kaptan_siper", (0.18, 0.1, 0.02), A.mat("k_siper", (0.05, 0.05, 0.06), 0.3)), "head",
-        (hp.x, hp.y - 0.12, top_z - 0.05))
-    tak(A.cyl("kaptan_serit", 0.137, 0.137, 0.02, altin, 14), "head", (hp.x, hp.y, top_z - 0.03))
+    tak(A.cyl("kaptan_sapka", bas_r * 1.25, bas_r * 1.15, 0.08, m_sapka, 14), "head", (hp.x, hp.y, top_z + 0.01))
+    tak(A.cyl("kaptan_serit", bas_r * 1.17, bas_r * 1.17, 0.018, altin, 14), "head", (hp.x, hp.y, top_z - 0.02))
+    tak(A.box("kaptan_siper", (bas_r * 1.6, 0.08, 0.015), A.mat("k_siper", (0.05, 0.05, 0.06), 0.3)), "head",
+        (hp.x, bas_on - 0.02, top_z - 0.03))
 elif tur == "fes":
-    tak(A.cyl("fes", 0.09, 0.1, 0.14, A.mat("k_fes", (0.75, 0.1, 0.1), 0.7), 12), "head", (hp.x, hp.y, top_z + 0.02))
-    tak(A.box("fes_puskul", (0.015, 0.015, 0.09), A.mat("k_puskul", (0.05, 0.05, 0.05), 0.7)), "head",
-        (hp.x + 0.08, hp.y, top_z - 0.02))
+    tak(A.cyl("fes", bas_r * 0.8, bas_r * 0.95, 0.13, A.mat("k_fes", (0.75, 0.1, 0.1), 0.7), 12), "head",
+        (hp.x, hp.y, top_z + 0.04))
+    tak(A.box("fes_puskul", (0.012, 0.012, 0.08), A.mat("k_puskul", (0.05, 0.05, 0.05), 0.7)), "head",
+        (hp.x + bas_r * 0.8, hp.y, top_z + 0.02))
 elif tur == "migfer":
-    tak(A.sphere("migfer", 0.15, m_sapka, (1.0, 1.05, 0.75), 12, 8), "head", (hp.x, hp.y + 0.01, top_z - 0.02))
-    tak(A.cyl("migfer_kenar", 0.17, 0.165, 0.04, m_sapka, 12), "head", (hp.x, hp.y + 0.015, top_z - 0.09))
-    tak(A.box("migfer_sorguc", (0.03, 0.16, 0.08), A.mat("k_sorguc", (0.8, 0.1, 0.1), 0.8)), "head",
-        (hp.x, hp.y, top_z + 0.07))
+    tak(A.sphere("migfer", bas_r * 1.25, m_sapka, (1.0, 1.05, 0.8), 12, 8), "head", (hp.x, hp.y + 0.01, bas_ust - bas_r * 0.3))
+    tak(A.cyl("migfer_kenar", bas_r * 1.4, bas_r * 1.35, 0.03, m_sapka, 12), "head", (hp.x, hp.y + 0.015, bas_ust - bas_r * 0.85))
+    tak(A.box("migfer_sorguc", (0.025, bas_r * 1.6, 0.07), A.mat("k_sorguc", (0.8, 0.1, 0.1), 0.8)), "head",
+        (hp.x, hp.y, bas_ust + bas_r * 0.55))
 
 if K.get("etek"):
-    tak(A.cyl("etek", 0.17, 0.27, 0.45, mats["pantolon"], 14), "hips", (hb.x, hb.y, hb.z - 0.2))
+    # etek: belden dizin altına, hafif genişleyen (kalça kemiğine bağlı)
+    tak(A.cyl("etek", 0.15, 0.21, 0.5, mats["pantolon"], 16), "hips", (hb.x, hb.y, hb.z - 0.17))
 tak(A.cyl("kemer", 0.165, 0.165, 0.05, A.mat("k_kemer", (0.25, 0.15, 0.07), 0.5), 14), "hips",
     (hb.x, hb.y, hb.z + 0.08))
 
