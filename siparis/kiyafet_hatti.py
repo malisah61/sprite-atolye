@@ -166,12 +166,16 @@ if abs(BAS_OLCEK - 1.0) > 1e-3:
     pb = rig.pose.bones[U.BONE["head"]]
     boyun = body.matrix_world.inverted() @ (rig.matrix_world @ pb.bone.head_local)
     sayi = 0
+    anahtarlar = list(body.data.shape_keys.key_blocks) if body.data.shape_keys else []
     for v in body.data.vertices:
         w = sum(g.weight for g in v.groups if g.group in bas_g)
         if w > 0.0:
             f = 1.0 + (BAS_OLCEK - 1.0) * min(1.0, w)
             v.co = boyun + (v.co - boyun) * f
+            for kb in anahtarlar:   # şekil anahtarı varsa render köşeleri oradan okur
+                kb.data[v.index].co = boyun + (kb.data[v.index].co - boyun) * f
             sayi += 1
+    print(f"  şekil anahtarı: {len(anahtarlar)}, ağ sayısı: {len([o for o in bpy.data.objects if o.type == 'MESH'])}", flush=True)
     body.data.update()
     bpy.context.view_layer.update()
     print(f"  baş büyütüldü: x{BAS_OLCEK} ({sayi} köşe)", flush=True)

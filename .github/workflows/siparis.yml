@@ -171,7 +171,7 @@ jobs:
           D=/tmp/cikti/${{ matrix.ad }}
           Q=""; [ "${{ inputs.hizli }}" = "true" ] && Q="--quick"
           /opt/blender-4.2.3-linux-x64/blender -b --python siparis/kiyafet_hatti.py -- $D "${{ matrix.ad }}" $D/kiyafet.json $Q 2>&1 \
-            | grep -E "şapka|baş|tamam|YAZILDI|Error|rror:|Traceback|line [0-9]" | tail -40
+            | grep -E "şapka|baş|şekil|tamam|YAZILDI|Error|rror:|Traceback|line [0-9]" | tail -40
           ls $D/*_sprite_sheet.png
           python3 siparis/onizleme.py $D/${{ matrix.ad }}_sprite_sheet.png $D/onizleme.png
       - uses: actions/upload-artifact@v4
