@@ -1,0 +1,17 @@
+{
+ "tip": "barbarian",
+ "parcalar": {
+  "pelerin": "yok"
+ },
+ "renk": {
+  "ust": "#7a1f1f",
+  "alt": "#2b2b2b",
+  "sac": "#1a1a1a"
+ },
+ "sapka_ek": "uckose",
+ "sapka_renk": "#1a1a1a",
+ "goz_bandi": true,
+ "sakal": "#1a1a1a",
+ "sag_el": "balta",
+ "sol_el": "kupa"
+}

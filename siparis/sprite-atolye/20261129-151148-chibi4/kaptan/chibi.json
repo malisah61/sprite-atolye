@@ -1,0 +1,17 @@
+{
+ "tip": "rogue",
+ "parcalar": {
+  "pelerin": "yok"
+ },
+ "renk": {
+  "ust": "#1f3a8a",
+  "alt": "#f2f2f2",
+  "bot": "#2a1a12",
+  "sac": "#3a2414"
+ },
+ "sapka_ek": "kaptan",
+ "sapka_renk": "#1c2a6b",
+ "sapka_ikinci": "#e8c04a",
+ "sakal": "#3a2414",
+ "sag_el": "kilic"
+}
