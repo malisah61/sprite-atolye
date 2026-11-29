@@ -1,0 +1,41 @@
+{
+ "ad": "hatice",
+ "hat": "kiyafet",
+ "kiyafet": {
+  "ten": [
+   0.92,
+   0.72,
+   0.55
+  ],
+  "sac": [
+   0.45,
+   0.2,
+   0.08
+  ],
+  "gomlek": [
+   0.95,
+   0.88,
+   0.7
+  ],
+  "yelek": [
+   0.2,
+   0.5,
+   0.3
+  ],
+  "pantolon": [
+   0.55,
+   0.25,
+   0.2
+  ],
+  "sapka": [
+   0.9,
+   0.3,
+   0.3
+  ],
+  "sapka_tur": "bandana",
+  "alet": "kupa",
+  "sakal": false,
+  "etek": true
+ },
+ "cikti": "varliklar/uretilen/karakterler/hatice_sprite_sheet.png"
+}
