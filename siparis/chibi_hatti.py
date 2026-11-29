@@ -269,9 +269,11 @@ for mat in list(bpy.data.materials):
         continue
     nt = mat.node_tree
     tex = next((n for n in nt.nodes if n.type == "TEX_IMAGE"), None)
+    tex_ad = tex.name if tex else None
     for n in list(nt.nodes):
-        if n is not tex and n.type not in ("UVMAP", "MAPPING", "TEX_COORD"):
+        if n.name != tex_ad and n.type not in ("UVMAP", "MAPPING", "TEX_COORD"):
             nt.nodes.remove(n)
+    tex = nt.nodes.get(tex_ad) if tex_ad else None
     if tex:
         toon_agac(mat, lambda a, b: (nt.links.new(tex.outputs["Color"], a), nt.links.new(tex.outputs["Color"], b)))
 

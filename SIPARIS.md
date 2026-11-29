@@ -62,6 +62,39 @@ aynı tarzda, aynı boyda çıkar; NPC kalabalıkları, oyuncu karakterleri, kor
   `--hizli` ile yalnızca idle, walk, death.
 - Çıktı: `<ad>_sprite_sheet.png` + `<ad>_sprite_sheet.json` + `onizleme.png` (aşağıda).
 
+### B2) Chibi hattı — Puzzle Pirates tarzı büyük başlı karakterler (GPU'suz, önerilen)
+
+**KayKit** karakterleri (CC0, Kay Lousberg — ticari kullanım serbest, isim gerekmez) giydirilir, boyanır ve 8 yönden çizilir.
+Büyük baş, tombul gövde, çizgi film ışığı, koyu dış hat. 9 tip × parça karıştırma × renk × şapka × eşya → sonsuz karakter.
+
+```json
+{"ad": "kaptan", "hat": "chibi", "chibi": {
+  "tip": "rogue",
+  "parcalar": {"pelerin": "yok", "bas": "barbarian"},
+  "renk": {"ust": "#1f3a8a", "alt": "#f2f2f2", "bot": "#2a1a12", "sac": "#3a2414", "ten": "#f0c09a"},
+  "sapka_ek": "kaptan", "sapka_renk": "#1c2a6b", "sapka_ikinci": "#e8c04a",
+  "sakal": "#3a2414", "goz_bandi": false,
+  "sag_el": "kilic", "sol_el": "kalkan",
+  "animasyonlar": ["idle", "walk", "run", "attack", "hit", "death"]}}
+```
+- `tip` (gövde ve iskelet): `rogue` (haydut), `rogue_hooded` (kukuletalı), `barbarian` (barbar), `knight` (şövalye), `mage` (büyücü),
+  `iskelet_savasci`, `iskelet_buyucu`, `iskelet_haydut`, `iskelet_er` (düşman iskeletler).
+- `parcalar`: `bas`, `govde`, `kollar`, `bacaklar`, `sapka`, `pelerin` → başka bir tip ya da `"yok"`. Hepsi aynı iskelette; karıştırılabilir
+  (ör. barbar kafası + haydut gövdesi + şövalye bacakları). `sapka_ek` verilince tipin kendi şapkası/miğferi otomatik çıkar.
+- `renk` rolleri: `ten`, `sac`, `ust` (ana kıyafet), `ust2` (ikinci kıyafet / pelerin), `alt` (pantolon), `bot`, `deri` (kemer,
+  eldiven), `metal`. Doku hücresi gölgesiyle birlikte boyanır. İskelet tiplerinde renk yok.
+- `sapka_ek`: `uckose` (üç köşe korsan), `kaptan` (büyük + şerit), `bandana` (`sapka_ikinci` verilirse puantiyeli), `fes`, `yok`.
+- `sakal`: renk (yoksa sakalsız). `goz_bandi`: true.
+- `sag_el` / `sol_el`: kilic, buyuk_kilic, hancer, balta, buyuk_balta, arbalet, buyuk_arbalet, kupa, bomba, asa, degnek,
+  kalkan, kalkan_kare, kalkan_rozet, kalkan_dikenli, kalkan_barbar, kitap, acik_kitap, yok (sol elde kılıç/hançer/balta otomatik sol el modeli).
+- `animasyonlar` (varsayılan idle, walk, run, attack, hit, death; en fazla 8 kare): idle, walk, run, attack (tek el kesme),
+  attack2 (iki el), stab, shoot (arbalet), cast (büyü), block, hit, death, cheer, interact, pickup, jump, sit, punch, throw,
+  dodge, idle_bos (silahsız bekleme), lie. Türkçe de olur (bekle, yuru, kos, saldir, ates, buyu, hasar, olum, sevinc, zipla, otur…).
+  Ayrıca KayKit'in 76 animasyonunun adı doğrudan yazılabilir (ör. "Sit_Chair_Idle", "Spellcast_Long").
+- İnce ayar: `kare` (128), `_aci` (40° kamera), `_olcek` (3.4), `dis_hat` (true), `golge` (true).
+- Çıktı: `<ad>_sprite_sheet.png/.json` (düzen aşağıda), `onizleme.png`, `gorsel.png` (512 px tanıtım).
+- Süre: hızlı ~8 dk, tam (6 animasyon) ~15-20 dk. Lisans notu: KayKit CC0; oyunun kredilerine "KayKit by Kay Lousberg" yazmak nazik ama zorunlu değil.
+
 ### C) Komando hattı — kendi tarifinden 3D'ye, 8 yönlü karakter
 
 Görsel üretilir (T-poz) → TripoSR ile 3D → UAL iskeletine oturtulur → 8 yön × 8 animasyon. Kıyafet hattında olmayan
