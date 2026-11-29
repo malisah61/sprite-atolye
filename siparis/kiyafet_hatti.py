@@ -100,7 +100,10 @@ hat.select_by_visibility = True
 hat.select_silhouette = True
 hat.select_border = True
 hat.select_crease = False
+if hat.linestyle is None:
+    hat.linestyle = bpy.data.linestyles.new("cizgi")
 hat.linestyle.color = (0.10, 0.06, 0.04)
+hat.linestyle.thickness = 1.5
 
 # ---------------------------------------------------------------- gövde
 rig, body = U.load_ual()
