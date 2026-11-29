@@ -35,11 +35,11 @@ import asker as A  # noqa: E402
 import asker2 as U  # noqa: E402
 
 # görünüm: Puzzle Pirates gibi çizgi film — düz renk bantlı gölgeleme (Toon BSDF + ortam dolgusu), ince koyu dış hat,
-# biraz büyük baş. Kamera 40° (kasabanın eğik bakışı). kiyafet.json'da "_aci", "_ortho", "_bas" ile değişir.
-A.ELEVATION = float(K.get("_aci", 40.0))
+# biraz büyük baş. Kamera 30° (yüzler görünsün). kiyafet.json'da "_aci", "_ortho", "_bas" ile değişir.
+A.ELEVATION = float(K.get("_aci", 30.0))
 A.ORTHO = float(K.get("_ortho", 2.7))
 A.SAMPLES = 16 if not QUICK else 8
-BAS_OLCEK = float(K.get("_bas", 1.22))
+BAS_OLCEK = float(K.get("_bas", 1.3))
 ORTAM = 0.5   # gölgede kalan yüzün rengi = taban rengin %50'si (siyaha düşmesin)
 
 
@@ -98,7 +98,7 @@ sc.view_layers[0].use_freestyle = True
 hat = fs.linesets[0] if len(fs.linesets) else fs.linesets.new("hat")
 hat.select_by_visibility = True
 hat.select_silhouette = True
-hat.select_border = True
+hat.select_border = False   # zemin düzleminin kenarı çizilmesin
 hat.select_crease = False
 if hat.linestyle is None:
     hat.linestyle = bpy.data.linestyles.new("cizgi")
@@ -269,6 +269,10 @@ elif alet == "mizrak":
     tak(A.cyl("mizrak_sap", 0.018, 0.018, 1.5, tahta, 6), "hand_r", (hr.x, hr.y, hr.z + 0.2))
     tak(A.cyl("mizrak_uc", 0.04, 0.0, 0.16, celik, 6), "hand_r", (hr.x, hr.y, hr.z + 1.03))
 bas_kemigi = rig.pose.bones[B["head"]]
+# hareket kayıtları baş ölçeğini her karede 1'e çekiyor: baş kemiğinin ölçek eğrilerini kaldır
+for act in bpy.data.actions:
+    for fc in [f for f in act.fcurves if f.data_path == f'pose.bones["{B["head"]}"].scale']:
+        act.fcurves.remove(fc)
 
 
 def bas_buyut():
