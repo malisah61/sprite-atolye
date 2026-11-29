@@ -1,0 +1,26 @@
+{
+ "tip": "rogue",
+ "parcalar": {
+  "pelerin": "yok",
+  "bas": "barbarian"
+ },
+ "renk": {
+  "ust": "#1f3a8a",
+  "alt": "#f2f2f2",
+  "bot": "#2a1a12",
+  "sac": "#3a2414"
+ },
+ "sapka_ek": "kaptan",
+ "sapka_renk": "#1c2a6b",
+ "sapka_ikinci": "#e8c04a",
+ "sag_el": "kilic",
+ "animasyonlar": [
+  "idle",
+  "walk",
+  "run",
+  "attack",
+  "hit",
+  "death",
+  "cheer"
+ ]
+}
