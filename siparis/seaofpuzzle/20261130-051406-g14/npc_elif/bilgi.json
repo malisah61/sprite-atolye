@@ -1,0 +1,26 @@
+{
+ "ad": "npc_elif",
+ "hat": "chibi",
+ "chibi": {
+  "tip": "mage",
+  "renk": {
+   "ust": "#f9db5b",
+   "ust2": "#f27f28",
+   "alt": "#704c33",
+   "bot": "#2a1a12",
+   "sac": "#db661e",
+   "ten": "#f7d1ad"
+  },
+  "sapka_ek": "bandana",
+  "sapka_renk": "#2db29e",
+  "sag_el": "yok",
+  "sol_el": "yok",
+  "goz_bandi": false,
+  "animasyonlar": [
+   "idle",
+   "walk",
+   "interact"
+  ]
+ },
+ "cikti": "varliklar/uretilen/karakterler/elif_sprite_sheet.png"
+}

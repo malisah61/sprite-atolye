@@ -1,0 +1,26 @@
+{
+ "ad": "npc_bekir",
+ "hat": "chibi",
+ "chibi": {
+  "tip": "knight",
+  "renk": {
+   "ust": "#93bcea",
+   "ust2": "#1e3d8e",
+   "alt": "#eae5d6",
+   "bot": "#2a1a12",
+   "sac": "#6b421e",
+   "ten": "#e5b289"
+  },
+  "sapka_ek": "yok",
+  "sapka_renk": "#c68e3d",
+  "sag_el": "yok",
+  "sol_el": "yok",
+  "goz_bandi": false,
+  "animasyonlar": [
+   "idle",
+   "walk",
+   "interact"
+  ]
+ },
+ "cikti": "varliklar/uretilen/karakterler/bekir_sprite_sheet.png"
+}
