@@ -1,0 +1,21 @@
+{
+ "tip": "knight",
+ "renk": {
+  "ust": "#8a2b2b",
+  "ust2": "#c8c8c8",
+  "alt": "#33333d",
+  "bot": "#2a1a12",
+  "sac": "#3a2a1a",
+  "ten": "#e2b08a"
+ },
+ "sapka_ek": "yok",
+ "sapka_renk": "#000000",
+ "sag_el": "mizrak",
+ "sol_el": "yok",
+ "goz_bandi": false,
+ "animasyonlar": [
+  "idle",
+  "walk",
+  "interact"
+ ]
+}
