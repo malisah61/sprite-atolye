@@ -1,0 +1,26 @@
+{
+ "ad": "koylu_tuccar",
+ "hat": "chibi",
+ "chibi": {
+  "tip": "barbarian",
+  "renk": {
+   "ust": "#2f7a4a",
+   "ust2": "#e8c04a",
+   "alt": "#4a3a2a",
+   "bot": "#2a1a12",
+   "sac": "#1a1a1a",
+   "ten": "#c48a5e"
+  },
+  "sapka_ek": "yok",
+  "sapka_renk": "#000000",
+  "sag_el": "yok",
+  "sol_el": "yok",
+  "goz_bandi": false,
+  "animasyonlar": [
+   "idle",
+   "walk",
+   "interact"
+  ]
+ },
+ "cikti": "varliklar/uretilen/karakterler/koylu_tuccar_sprite_sheet.png"
+}

@@ -1,0 +1,26 @@
+{
+ "ad": "npc_saffet",
+ "hat": "chibi",
+ "chibi": {
+  "tip": "rogue",
+  "renk": {
+   "ust": "#383342",
+   "ust2": "#721433",
+   "alt": "#1e1e23",
+   "bot": "#2a1a12",
+   "sac": "#515156",
+   "ten": "#dbb799"
+  },
+  "sapka_ek": "yok",
+  "sapka_renk": "#19191e",
+  "sag_el": "yok",
+  "sol_el": "yok",
+  "goz_bandi": false,
+  "animasyonlar": [
+   "idle",
+   "walk",
+   "interact"
+  ]
+ },
+ "cikti": "varliklar/uretilen/karakterler/saffet_sprite_sheet.png"
+}

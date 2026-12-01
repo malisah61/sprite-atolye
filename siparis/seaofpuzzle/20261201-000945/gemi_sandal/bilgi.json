@@ -1,0 +1,18 @@
+{
+ "ad": "gemi_sandal",
+ "tarif": "small wooden pirate rowboat with one tiny mast, seen from directly above, top-down view, bow pointing to the right, wooden deck planks visible, colorful cartoon game sprite, bold dark outlines, saturated colors, light from top-left, single ship, no water, no sails covering the deck, plain flat solid medium gray background",
+ "secilen": 1,
+ "puan": [
+  0.702,
+  0.67,
+  0.58
+ ],
+ "gpu_sn": 69.15,
+ "toplam_sn": 72,
+ "dersler": [
+  "silah"
+ ],
+ "hat": "",
+ "ekipman": [],
+ "cikti": "varliklar/uretilen/gemiler/sandal.png"
+}

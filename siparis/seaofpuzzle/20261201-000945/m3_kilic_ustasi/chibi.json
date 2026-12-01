@@ -1,0 +1,23 @@
+{
+ "tip": "knight",
+ "renk": {
+  "ust": "#7a7a86",
+  "alt": "#3a2a1a",
+  "bot": "#2a1a12",
+  "sac": "#2a1a10",
+  "ten": "#d8a880",
+  "metal": "#b8b8c8"
+ },
+ "sapka_ek": "yok",
+ "sag_el": "buyuk_kilic",
+ "sol_el": "kalkan_rozet",
+ "goz_bandi": false,
+ "animasyonlar": [
+  "idle",
+  "attack",
+  "hit",
+  "death",
+  "cheer"
+ ],
+ "sakal": "#2a1a10"
+}

@@ -1,0 +1,29 @@
+{
+ "ad": "npc_komutan",
+ "hat": "chibi",
+ "chibi": {
+  "tip": "knight",
+  "renk": {
+   "ust": "#b2b2bf",
+   "ust2": "#8c1e1e",
+   "alt": "#3f3f4c",
+   "bot": "#2a1a12",
+   "sac": "#4c3319",
+   "ten": "#d8a57f"
+  },
+  "sapka_renk": "#999ead",
+  "sag_el": "asa",
+  "sol_el": "yok",
+  "goz_bandi": false,
+  "animasyonlar": [
+   "idle",
+   "walk",
+   "interact"
+  ],
+  "parcalar": {
+   "sapka": "knight"
+  },
+  "sakal": "#4c3319"
+ },
+ "cikti": "varliklar/uretilen/karakterler/komutan_sprite_sheet.png"
+}

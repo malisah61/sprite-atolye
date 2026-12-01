@@ -1,0 +1,41 @@
+{
+ "ad": "efe",
+ "hat": "kiyafet",
+ "kiyafet": {
+  "ten": [
+   0.95,
+   0.78,
+   0.62
+  ],
+  "sac": [
+   0.55,
+   0.3,
+   0.1
+  ],
+  "gomlek": [
+   0.4,
+   0.65,
+   0.9
+  ],
+  "yelek": [
+   0.4,
+   0.65,
+   0.9
+  ],
+  "pantolon": [
+   0.6,
+   0.45,
+   0.25
+  ],
+  "sapka": [
+   0.55,
+   0.3,
+   0.1
+  ],
+  "sapka_tur": "yok",
+  "alet": "tahta_kilic",
+  "sakal": false,
+  "cocuk": true
+ },
+ "cikti": "varliklar/uretilen/karakterler/efe_sprite_sheet.png"
+}

@@ -1,0 +1,26 @@
+{
+ "ad": "m3_casus",
+ "hat": "chibi",
+ "chibi": {
+  "tip": "rogue_hooded",
+  "renk": {
+   "ust": "#4a2a6a",
+   "ust2": "#2a1a3a",
+   "alt": "#2a2a32",
+   "bot": "#1a1a1a",
+   "ten": "#e0b090"
+  },
+  "sapka_ek": "yok",
+  "sag_el": "hancer",
+  "sol_el": "hancer",
+  "goz_bandi": true,
+  "animasyonlar": [
+   "idle",
+   "attack",
+   "hit",
+   "death",
+   "cheer"
+  ]
+ },
+ "cikti": "varliklar/uretilen/karakterler/m3_casus_sprite_sheet.png"
+}

@@ -1,0 +1,22 @@
+{
+ "tip": "barbarian",
+ "renk": {
+  "ust": "#594c47",
+  "ust2": "#3f2819",
+  "alt": "#332d28",
+  "bot": "#2a1a12",
+  "sac": "#140f0c",
+  "ten": "#b77f5b"
+ },
+ "sapka_ek": "bandana",
+ "sapka_renk": "#8c2d19",
+ "sag_el": "balta",
+ "sol_el": "yok",
+ "goz_bandi": false,
+ "animasyonlar": [
+  "idle",
+  "walk",
+  "interact"
+ ],
+ "sakal": "#140f0c"
+}

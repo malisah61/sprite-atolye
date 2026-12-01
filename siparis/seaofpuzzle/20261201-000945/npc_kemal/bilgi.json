@@ -1,0 +1,27 @@
+{
+ "ad": "npc_kemal",
+ "hat": "chibi",
+ "chibi": {
+  "tip": "rogue",
+  "renk": {
+   "ust": "#597fb2",
+   "ust2": "#d8b24c",
+   "alt": "#4c4c59",
+   "bot": "#2a1a12",
+   "sac": "#7f7f7f",
+   "ten": "#d19970"
+  },
+  "sapka_ek": "kaptan",
+  "sapka_renk": "#d8b24c",
+  "sag_el": "asa",
+  "sol_el": "yok",
+  "goz_bandi": false,
+  "animasyonlar": [
+   "idle",
+   "walk",
+   "interact"
+  ],
+  "sakal": "#7f7f7f"
+ },
+ "cikti": "varliklar/uretilen/karakterler/kemal_sprite_sheet.png"
+}

@@ -1,0 +1,27 @@
+{
+ "ad": "npc_piri",
+ "hat": "chibi",
+ "chibi": {
+  "tip": "mage",
+  "renk": {
+   "ust": "#d8cca5",
+   "ust2": "#664c8c",
+   "alt": "#594738",
+   "bot": "#2a1a12",
+   "sac": "#f2f2f2",
+   "ten": "#dbad84"
+  },
+  "sapka_ek": "fes",
+  "sapka_renk": "#e5e0cc",
+  "sag_el": "degnek",
+  "sol_el": "yok",
+  "goz_bandi": false,
+  "animasyonlar": [
+   "idle",
+   "walk",
+   "interact"
+  ],
+  "sakal": "#f2f2f2"
+ },
+ "cikti": "varliklar/uretilen/karakterler/piri_sprite_sheet.png"
+}

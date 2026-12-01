@@ -1,0 +1,36 @@
+{
+ "frame": 128,
+ "cols": 16,
+ "slot": 8,
+ "slots_per_row": 2,
+ "directions": 8,
+ "filter": "linear",
+ "display_px": 160,
+ "anims": {
+  "idle": {
+   "slot": 0,
+   "frames": 6,
+   "fps": 6,
+   "loop": true
+  },
+  "walk": {
+   "slot": 8,
+   "frames": 8,
+   "fps": 10,
+   "loop": true
+  },
+  "interact": {
+   "slot": 16,
+   "frames": 6,
+   "fps": 10,
+   "loop": false
+  }
+ },
+ "pivot": [
+  64.0,
+  102.4
+ ],
+ "kaynak": "Sprite Atölye chibi hattı — KayKit (CC0, Kay Lousberg) karakterleri",
+ "tip": "barbarian",
+ "parcalar": {}
+}

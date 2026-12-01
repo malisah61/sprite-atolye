@@ -1,0 +1,26 @@
+{
+ "ad": "npc_demirhan",
+ "hat": "chibi",
+ "chibi": {
+  "tip": "barbarian",
+  "renk": {
+   "ust": "#ede0bf",
+   "ust2": "#9e1923",
+   "alt": "#474c5b",
+   "bot": "#2a1a12",
+   "sac": "#f7f7f2",
+   "ten": "#cc936b"
+  },
+  "sapka_ek": "uckose",
+  "sapka_renk": "#6b2819",
+  "sag_el": "yok",
+  "sol_el": "yok",
+  "goz_bandi": false,
+  "animasyonlar": [
+   "idle",
+   "walk",
+   "interact"
+  ]
+ },
+ "cikti": "varliklar/uretilen/karakterler/demirhan_sprite_sheet.png"
+}

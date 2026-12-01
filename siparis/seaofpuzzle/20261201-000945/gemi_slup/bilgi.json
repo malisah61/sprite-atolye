@@ -1,0 +1,18 @@
+{
+ "ad": "gemi_slup",
+ "tarif": "small pirate sloop with one mast, 6 cannon ports, seen from directly above, top-down view, bow pointing to the right, wooden deck planks visible, colorful cartoon game sprite, bold dark outlines, saturated colors, light from top-left, single ship, no water, no sails covering the deck, plain flat solid medium gray background",
+ "secilen": 1,
+ "puan": [
+  0.682,
+  0.605,
+  0.604
+ ],
+ "gpu_sn": 68.1,
+ "toplam_sn": 88,
+ "dersler": [
+  "silah"
+ ],
+ "hat": "",
+ "ekipman": [],
+ "cikti": "varliklar/uretilen/gemiler/slup.png"
+}
