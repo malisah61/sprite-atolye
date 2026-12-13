@@ -1,0 +1,15 @@
+{
+ "ad": "ikon_taksi",
+ "tarif": "one single yellow taxi car seen from the side, three-quarter front view, small blank roof light box, transparent background, no letters, no text, no frame, no background, game item icon, cartoon, single object",
+ "secilen": 1,
+ "puan": [
+  1.0,
+  0.947
+ ],
+ "gpu_sn": 38.46,
+ "toplam_sn": 223,
+ "dersler": [],
+ "hat": "",
+ "ekipman": [],
+ "cikti": "assets/uretilen/ikon_taksi.png"
+}
